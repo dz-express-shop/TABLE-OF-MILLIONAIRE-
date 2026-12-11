@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TABLE OF MILLIONAIRES · ANIS DECO | طابلة الزجاج بالمراية والضو</title>
+<meta name="description" content="TABLE OF MILLIONAIRES من ANIS DECO: طابلة زجاج قاوي، مراية تبان بلا نهاية وضو LED يبدّل الألوان. 3 قياسات، تجي واجدة. عربون والباقي كي توصلك.">
+<meta property="og:title" content="TABLE OF MILLIONAIRES · ANIS DECO">
+<meta property="og:description" content="طابلة وحدة… وتولّي البلاصة تاعك حديث كل واحد يدخلها.">
+<meta property="og:image" content="assets/top-1.webp">
+<meta name="theme-color" content="#0A0A0E">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preload" as="image" href="assets/table-loop-poster.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- font loads without blocking the first paint (system font shows first) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<style>
+/* ============ TOKENS: primitive -> semantic -> component ============ */
+:root{
+  /* primitive */
+  --black-950:#0A0A0E; --black-900:#111118; --black-800:#191922; --black-700:#24242F;
+  --gold-100:#FBEFC8; --gold-300:#F3D58A; --gold-500:#E2B857; --gold-700:#B8892B; --gold-900:#5A420C;
+  --cream-50:#FBF7F1; --cream-100:#F4ECDF; --cream-300:#E6D9C5;
+  --grey-400:#B4AC9F; --grey-600:#6A6256; --ink-900:#17130D;
+  --green-500:#25D366; --green-900:#05210F; --red-500:#E5484D; --mint-400:#3DDC97;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:72px;
+  --radius-sm:12px; --radius-md:18px; --radius-lg:26px; --radius-pill:999px;
+  --dur-fast:160ms; --dur-base:260ms; --dur-slow:600ms; --ease-out:cubic-bezier(.2,.7,.2,1); --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --font-main:"Rubik",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+
+  /* semantic */
+  --color-bg:var(--black-950); --color-surface:var(--black-900); --color-surface-2:var(--black-800);
+  --color-text:#F6F2EA; --color-text-muted:var(--grey-400);
+  --color-primary:var(--gold-500); --color-primary-strong:var(--gold-700); --color-primary-soft:rgba(226,184,87,.12);
+  --color-border:rgba(226,184,87,.2); --color-on-primary:var(--ink-900);
+  --color-light-bg:var(--cream-50); --color-light-surface:#fff; --color-light-border:var(--cream-300); --color-light-text:var(--ink-900); --color-light-muted:var(--grey-600);
+  --color-success:var(--green-500); --color-on-success:var(--green-900); --color-danger:var(--red-500); --color-ok:var(--mint-400);
+  --gradient-gold:linear-gradient(180deg,var(--gold-300),var(--gold-500) 55%,var(--gold-700));
+  --shadow-lg:0 24px 60px rgba(0,0,0,.5); --shadow-light:0 20px 50px rgba(60,40,10,.14);
+
+  /* component */
+  --btn-height:54px; --btn-radius:var(--radius-pill);
+  --card-bg:var(--color-surface); --card-border:var(--color-border); --card-radius:var(--radius-lg);
+  --input-height:54px; --input-radius:var(--radius-sm); --input-border:var(--color-light-border); --input-focus:var(--color-primary-strong);
+  --toast-bg:rgba(17,17,24,.94);
+}
+
+/* ============ base ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{font-family:var(--font-main);background:var(--color-bg);color:var(--color-text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.gold{background:var(--gradient-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+section{padding:var(--space-8) 0;position:relative}
+h1,h2,h3{line-height:1.25;font-weight:800}
+h2{font-size:clamp(26px,5.4vw,42px);margin:var(--space-3) 0 var(--space-2)}
+.lead{color:var(--color-text-muted);font-size:17px;max-width:660px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--gold-300);background:var(--color-primary-soft);border:1px solid var(--color-border);padding:6px 14px;border-radius:var(--radius-pill)}
+.eyebrow svg{width:16px;height:16px}
+svg.i{width:22px;height:22px;flex:none}
+:focus-visible{outline:3px solid var(--gold-300);outline-offset:3px}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--btn-height);padding:14px 26px;border-radius:var(--btn-radius);border:0;font-weight:800;font-size:17px;line-height:1.2;cursor:pointer;text-decoration:none;overflow:hidden;transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),background var(--dur-base)}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gradient-gold);color:var(--color-on-primary);box-shadow:0 12px 30px rgba(226,184,87,.32)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(226,184,87,.45)}
+.btn-wa{background:var(--color-success);color:var(--color-on-success);box-shadow:0 12px 30px rgba(37,211,102,.3)}
+.btn-wa:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--color-text);border:1.5px solid var(--color-border)}
+.btn-ghost:hover{border-color:var(--color-primary)}
+.btn-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(120%);animation:shine 3.6s 1.5s infinite}
+@keyframes shine{0%,60%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
+
+/* ============ top: progress, announcement, nav ============ */
+.scrollbar{position:fixed;top:0;inset-inline:0;height:3px;z-index:70;background:var(--gradient-gold);transform-origin:right;transform:scaleX(0)}
+.announce{background:var(--gradient-gold);color:var(--color-on-primary);font-weight:600;font-size:14px;overflow:hidden;white-space:nowrap}
+.announce .track{display:inline-flex;gap:40px;padding:8px 0;animation:marquee 26s linear infinite}
+.announce span{display:inline-flex;align-items:center;gap:8px}
+.announce svg{width:16px;height:16px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,10,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--color-border)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%;border:2px solid var(--color-primary)}
+.brand b{font-size:16px;letter-spacing:.1em}
+.nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
+
+/* ============ hero ============ */
+.hero{padding:var(--space-6) 0 var(--space-8);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(600px 400px at 80% 10%,rgba(226,184,87,.2),transparent 65%),radial-gradient(500px 420px at 10% 40%,rgba(80,110,255,.16),transparent 65%),radial-gradient(420px 320px at 60% 90%,rgba(255,60,90,.12),transparent 65%);pointer-events:none;animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(-3%,4%,0) scale(1.06)}}
+.hero-grid{position:relative;display:grid;gap:var(--space-6);align-items:center}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(32px,7.4vw,60px);margin:var(--space-4) 0 var(--space-3);letter-spacing:-.01em}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:inline-block;animation:rise .9s var(--ease-out) both}
+.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+.hero .lead{font-size:18px;animation:fade .9s .3s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:var(--space-5) 0}
+.chip-b{display:inline-flex;align-items:center;gap:8px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-pill);padding:8px 14px;font-weight:600;font-size:14.5px;animation:fade .7s both}
+.chip-b svg{width:18px;height:18px;color:var(--color-primary)}
+.chip-b:nth-child(2){animation-delay:.45s}.chip-b:nth-child(3){animation-delay:.55s}.chip-b:nth-child(4){animation-delay:.65s}.chip-b:nth-child(1){animation-delay:.35s}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-cta .btn{flex:1 1 220px}
+.assure{display:flex;gap:8px;align-items:center;margin-top:var(--space-4);color:var(--color-text-muted);font-size:14.5px}
+.assure svg{width:18px;height:18px;color:var(--color-ok)}
+
+/* RGB frame around the product loop */
+.stage{position:relative;max-width:420px;margin-inline:auto;width:100%;animation:fade 1s .2s both}
+.frame{position:relative;border-radius:30px;padding:3px;overflow:hidden;isolation:isolate;box-shadow:var(--shadow-lg)}
+.frame::before{content:"";position:absolute;inset:-60%;z-index:-1;background:conic-gradient(#ff3b5c,#ffb340,#e2b857,#3ddc97,#3aa0ff,#8b5cff,#ff3b5c);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.frame .inner{border-radius:27px;overflow:hidden;background:#000;aspect-ratio:432/770}
+.frame video,.frame .poster{width:100%;height:100%;object-fit:cover}
+.glow{position:absolute;inset:10% 8%;z-index:-2;filter:blur(50px);background:conic-gradient(#ff3b5c,#e2b857,#3aa0ff,#8b5cff,#ff3b5c);opacity:.45;animation:spin 9s linear infinite reverse}
+.tag-live{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);border:1px solid var(--color-border);border-radius:var(--radius-pill);padding:4px 12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.tag-live i{width:8px;height:8px;border-radius:50%;background:var(--color-danger);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.float-card{position:absolute;background:rgba(17,17,24,.9);backdrop-filter:blur(8px);border:1px solid var(--color-border);border-radius:16px;padding:10px 14px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px;animation:bob 5s ease-in-out infinite}
+.float-card svg{width:20px;height:20px;color:var(--color-primary)}
+.fc1{bottom:18%;left:-14px}.fc2{top:22%;left:-20px;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:480px){.fc1{left:-4px}.fc2{left:-6px}}
+
+/* ============ social-proof toast (slides in from the left) ============ */
+.toast{position:fixed;top:84px;left:12px;z-index:60;width:min(330px,calc(100% - 24px));display:flex;gap:12px;align-items:center;background:var(--toast-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--color-border);border-radius:18px;padding:10px 12px;box-shadow:var(--shadow-lg);transform:translateX(calc(-100% - 30px));opacity:0;transition:transform .6s var(--ease-spring),opacity .4s}
+.toast.show{transform:none;opacity:1}
+.toast img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;border:1px solid var(--color-border)}
+.toast b{display:block;font-size:14.5px;line-height:1.35}
+.toast small{display:flex;align-items:center;gap:5px;color:var(--color-text-muted);font-size:12.5px}
+.toast small svg{width:14px;height:14px;color:var(--color-ok)}
+.toast .x{position:absolute;top:4px;left:6px;width:28px;height:28px;border:0;background:none;color:var(--color-text-muted);cursor:pointer;font-size:18px;line-height:1}
+.toast .bar{position:absolute;bottom:0;right:14px;left:14px;height:2px;background:var(--gradient-gold);transform-origin:right;transform:scaleX(0)}
+.toast.show .bar{animation:bar 6s linear forwards}
+@keyframes bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* ============ top 6 gallery ============ */
+.bento{display:grid;gap:12px;margin-top:var(--space-6);grid-template-columns:repeat(2,1fr)}
+@media(min-width:860px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:230px}.bento .b1{grid-column:span 2;grid-row:span 2}.bento .b4{grid-row:span 2}}
+.bento button{position:relative;border:0;padding:0;border-radius:var(--radius-md);overflow:hidden;cursor:zoom-in;background:var(--color-surface-2);aspect-ratio:4/5}
+@media(min-width:860px){.bento button{aspect-ratio:auto}}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+.bento button:hover img{transform:scale(1.06)}
+.bento figcaption{position:absolute;inset:auto 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:13.5px;font-weight:600;text-align:right}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(92vw,560px);margin:auto}
+.lightbox::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(4px)}
+.lightbox img{border-radius:var(--radius-md);max-height:84vh;width:auto;margin-inline:auto}
+.lightbox .close{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;cursor:pointer}
+
+/* ============ audience cards ============ */
+.who{display:grid;gap:14px;margin-top:var(--space-6)}
+@media(min-width:720px){.who{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.who{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--card-radius);padding:var(--space-5);transition:transform var(--dur-base) var(--ease-out),border-color var(--dur-base)}
+.card:hover{transform:translateY(-4px);border-color:var(--color-primary)}
+.card .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:var(--color-primary-soft);color:var(--color-primary);margin-bottom:14px}
+.card .ic svg{width:26px;height:26px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{color:var(--color-text-muted)}
+
+/* ============ LED colour playground ============ */
+.led{background:linear-gradient(180deg,var(--color-bg),#0d0d14)}
+.led-grid{display:grid;gap:var(--space-6);align-items:center;margin-top:var(--space-6)}
+@media(min-width:920px){.led-grid{grid-template-columns:1fr 1fr}}
+.led-view{position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--color-border);--glow:#3aa0ff;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 90px -20px var(--glow);transition:box-shadow .6s}
+.led-view img{width:100%;transition:filter .6s var(--ease-out)}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin:var(--space-4) 0}
+.sw{width:48px;height:48px;border-radius:50%;border:3px solid transparent;cursor:pointer;background:var(--c);box-shadow:0 0 18px -2px var(--c);transition:transform var(--dur-fast)}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed=true]{border-color:#fff}
+.sw.auto{background:conic-gradient(#ff3b5c,#e2b857,#3ddc97,#3aa0ff,#8b5cff,#ff3b5c);box-shadow:none}
+.feats{display:grid;gap:12px;margin-top:var(--space-4)}
+.feat{display:flex;gap:14px;align-items:flex-start;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:16px}
+.feat svg{width:28px;height:28px;color:var(--color-primary);flex:none;margin-top:2px}
+.feat b{display:block;font-size:17.5px}
+.feat span{color:var(--color-text-muted);font-size:15px}
+
+/* ============ light sections (sizes, checkout) ============ */
+.light{background:var(--color-light-bg);color:var(--color-light-text)}
+.light .eyebrow{color:var(--gold-900);background:rgba(226,184,87,.2)}
+.light .lead{color:var(--color-light-muted)}
+.size-grid{display:grid;gap:var(--space-5);margin-top:var(--space-6);align-items:start}
+@media(min-width:920px){.size-grid{grid-template-columns:1.1fr .9fr}}
+.dim{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:#efe7df;box-shadow:var(--shadow-light)}
+.dim img{width:100%;height:auto}
+.dim svg{position:absolute;inset:0;width:100%;height:100%}
+.dim .arrow{stroke:var(--gold-700);stroke-width:5;fill:none;stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 1.2s var(--ease-out)}
+.dim.in .arrow{stroke-dashoffset:0}
+.dim .lbl{opacity:0;transition:opacity .5s 1s}
+.dim.in .lbl{opacity:1}
+.dim .lbl rect{fill:var(--ink-900)}
+.dim .lbl text{fill:var(--gold-100);font:700 30px var(--font-main);text-anchor:middle;dominant-baseline:central}
+.sizes-list{display:grid;gap:12px}
+.size{position:relative;display:flex;align-items:center;gap:14px;background:var(--color-light-surface);border:2px solid var(--color-light-border);border-radius:var(--radius-md);padding:16px 18px;cursor:pointer;transition:border-color var(--dur-base),box-shadow var(--dur-base),transform var(--dur-base) var(--ease-out)}
+.size:hover{transform:translateY(-2px)}
+.size input{position:absolute;opacity:0;pointer-events:none}
+.size:has(input:focus-visible){outline:3px solid var(--gold-500);outline-offset:3px}
+.size.on{border-color:var(--gold-500);box-shadow:0 14px 34px rgba(184,137,43,.22)}
+.size .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--cream-300);flex:none;display:grid;place-items:center}
+.size.on .dot{border-color:var(--gold-700)}
+.size.on .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold-700)}
+.size .nm{font-weight:800;font-size:19px}
+.size .dm{color:var(--color-light-muted);font-size:14.5px}
+.size .pr{margin-inline-start:auto;text-align:left;font-weight:800;font-size:21px;white-space:nowrap}
+.size .pr small{display:block;font-size:12px;font-weight:600;color:var(--color-light-muted)}
+.size .tag{position:absolute;top:-11px;left:16px;background:var(--ink-900);color:var(--gold-300);font-size:12px;font-weight:700;padding:3px 10px;border-radius:var(--radius-pill)}
+.note{font-size:14px;color:var(--color-light-muted);margin-top:10px}
+
+/* ============ steps + deposit ============ */
+.steps{display:grid;gap:14px;margin-top:var(--space-6);counter-reset:s}
+@media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:22px 20px 20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-15px;right:18px;width:34px;height:34px;border-radius:50%;background:var(--gradient-gold);color:var(--color-on-primary);font-weight:800;display:grid;place-items:center}
+.step b{display:block;margin:6px 0 4px;font-size:17px}
+.step p{color:var(--color-text-muted);font-size:15px}
+.deposit{margin-top:var(--space-6);display:grid;gap:var(--space-4);background:linear-gradient(135deg,#1b160b,#0e0e14);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5)}
+@media(min-width:860px){.deposit{grid-template-columns:1fr 1.3fr;align-items:center;padding:var(--space-6)}}
+.deposit h3{font-size:24px}
+.dep-list{display:grid;gap:10px}
+.dep-list div{display:flex;gap:12px;align-items:center}
+.dep-list svg{width:26px;height:26px;color:var(--color-primary);flex:none}
+
+/* ============ checkout ============ */
+.co-grid{display:grid;gap:var(--space-5);margin-top:var(--space-6);align-items:start}
+@media(min-width:980px){.co-grid{grid-template-columns:1.3fr .7fr}}
+.form{background:var(--color-light-surface);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-light);border:1px solid var(--color-light-border)}
+.prog{display:flex;align-items:center;gap:8px;margin-bottom:var(--space-5)}
+.prog .s{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--color-light-muted);flex:1}
+.prog .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--cream-100);flex:none;transition:background var(--dur-base),color var(--dur-base)}
+.prog .s.on{color:var(--color-light-text)}
+.prog .s.on .n{background:var(--gradient-gold);color:var(--color-on-primary)}
+.prog .s.ok .n{background:var(--color-success);color:var(--color-on-success)}
+.prog .ln{flex:1;height:3px;border-radius:3px;background:var(--cream-100)}
+@media(max-width:480px){.prog .s span:last-child{display:none}.prog .s{flex:none}}
+fieldset{border:0;min-width:0}
+.fs{display:none}.fs.on{display:block;animation:slidein .4s var(--ease-out)}
+@keyframes slidein{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.fs h3{font-size:21px;margin-bottom:2px}
+.fs .sub{color:var(--color-light-muted);font-size:14.5px;margin-bottom:var(--space-4)}
+.q{margin-bottom:var(--space-4)}
+.q>label,.q>.ql{display:block;font-weight:700;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:10px 16px;border-radius:var(--radius-pill);border:2px solid var(--color-light-border);background:#fff;font-weight:600;cursor:pointer;transition:all var(--dur-fast)}
+.opt span svg{width:18px;height:18px}
+.opt input:checked+span{border-color:var(--gold-700);background:#FFF6DE;color:var(--gold-900)}
+.opt input:focus-visible+span{outline:3px solid var(--gold-500);outline-offset:2px}
+.field{position:relative}
+input[type=text],input[type=tel],select{width:100%;min-height:var(--input-height);border:2px solid var(--input-border);border-radius:var(--input-radius);padding:12px 14px;font:500 16px var(--font-main);background:#fff;color:var(--color-light-text);transition:border-color var(--dur-fast),box-shadow var(--dur-fast);-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#6a6256 50%),linear-gradient(135deg,#6a6256 50%,transparent 50%);background-position:18px 24px,24px 24px;background-size:6px 6px;background-repeat:no-repeat}
+input:focus,select:focus{border-color:var(--input-focus);box-shadow:0 0 0 4px rgba(226,184,87,.2);outline:none}
+.q.good input,.q.good select{border-color:var(--color-success)}
+.q.bad input,.q.bad select{border-color:var(--color-danger)}
+.badge-op{position:absolute;top:50%;right:12px;transform:translateY(-50%);font-size:12px;font-weight:700;padding:3px 9px;border-radius:var(--radius-pill);background:var(--cream-100);color:var(--color-light-muted);opacity:0;transition:opacity var(--dur-fast)}
+.badge-op.show{opacity:1}
+#phone{text-align:left;padding-right:96px;letter-spacing:.04em}
+.help{font-size:13.5px;color:var(--color-light-muted);margin-top:6px}
+.err{display:none;font-size:13.5px;color:var(--color-danger);margin-top:6px;font-weight:600}
+.q.bad .err{display:block}
+.row2{display:grid;gap:12px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.agree{display:flex;gap:12px;align-items:flex-start;background:#FFF6DE;border:1.5px solid #F0D9A0;border-radius:14px;padding:14px;cursor:pointer}
+.agree input{width:22px;height:22px;accent-color:var(--gold-700);flex:none;margin-top:3px}
+.hp{position:absolute;top:0;right:0;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.navb{display:flex;gap:10px;margin-top:var(--space-2)}
+.navb .btn{flex:1}
+.navb .back{flex:0 0 30%;background:var(--cream-100);color:var(--color-light-text)}
+#sendBtn{white-space:nowrap;font-size:16px;padding-inline:14px}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(5,33,15,.25);border-top-color:var(--color-on-success);animation:spin .7s linear infinite}
+.summary{background:var(--color-bg);color:var(--color-text);border-radius:var(--radius-lg);padding:var(--space-5);position:sticky;top:84px;border:1px solid var(--color-border)}
+.summary .top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.summary .top img{width:62px;height:62px;border-radius:12px;object-fit:cover}
+.summary h3{font-size:18px}
+.summary .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:15px}
+.summary .row b{text-align:left}
+.summary .tot{font-size:21px;color:var(--gold-300)}
+.summary .mini{margin-top:12px;color:var(--color-text-muted);font-size:13.5px;display:flex;gap:8px}
+.summary .mini svg{width:18px;height:18px;flex:none;color:var(--color-ok);margin-top:2px}
+.done{display:none;text-align:center}
+.done.on{display:block;animation:slidein .4s var(--ease-out)}
+.done .ok{width:76px;height:76px;border-radius:50%;background:var(--color-success);color:var(--color-on-success);display:grid;place-items:center;margin:0 auto 12px;animation:pop .5s var(--ease-spring)}
+.done .ok svg{width:40px;height:40px}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.done .code{display:inline-block;margin:8px 0 14px;padding:6px 14px;border-radius:var(--radius-pill);background:var(--cream-100);font-weight:800;letter-spacing:.06em}
+.done ol{text-align:right;margin:14px auto;max-width:380px;padding-right:20px;color:var(--color-light-muted)}
+.done .btns{display:grid;gap:10px;max-width:380px;margin:0 auto}
+
+/* ============ faq + final + footer + sticky ============ */
+.faq{display:grid;gap:12px;margin-top:var(--space-6);max-width:820px;margin-inline:auto}
+details{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:0 18px;transition:border-color var(--dur-base)}
+details[open]{border-color:var(--color-primary)}
+summary{list-style:none;cursor:pointer;font-weight:700;padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--color-primary);transition:transform var(--dur-base)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--color-text-muted);padding-bottom:16px}
+.final{text-align:center;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 320px at 50% 0%,rgba(226,184,87,.22),transparent 70%)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(28px,6vw,48px)}
+footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(--color-text-muted);font-size:14px;text-align:center}
+.sticky{position:fixed;inset-inline:0;bottom:0;z-index:55;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,14,.94);backdrop-filter:blur(10px);border-top:1px solid var(--color-border);display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform var(--dur-base) var(--ease-out)}
+.sticky.show{transform:none}
+.sticky .p{font-size:12.5px;color:var(--color-text-muted);line-height:1.3}
+.sticky .p b{display:block;color:var(--gold-300);font-size:16px}
+.sticky .btn{flex:1;min-height:50px}
+@media(min-width:980px){.sticky{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.dim .arrow{stroke-dashoffset:0}.dim .lbl{opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2.1 22l5.36-1.4a9.8 9.8 0 0 0 4.58 1.16h.01c5.43 0 9.84-4.4 9.84-9.84A9.8 9.8 0 0 0 12.04 2Zm5.76 14.02c-.24.68-1.42 1.3-1.96 1.36-.5.06-1.13.08-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.57-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48l-.43.5c-.14.15-.29.3-.12.6.17.29.74 1.22 1.6 1.98 1.1.98 2.02 1.28 2.31 1.43.29.14.46.12.63-.07.17-.2.72-.84.92-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.96.94.29.14.48.21.55.33.07.12.07.7-.17 1.38Z"/></symbol>
+  <g id="defs" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="inf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.2 8.2a5 5 0 1 1 0 7.6L12 12l-6.2-3.8a5 5 0 1 0 0 7.6L12 12"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 8 12 3 3 8v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+  <symbol id="brief" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.3 5H6.7a4 4 0 0 0-4 3.6l-.6 6.2A3 3 0 0 0 5 18c1 0 1.6-.5 2.2-1.2L8.5 15h7l1.3 1.8c.6.7 1.2 1.2 2.2 1.2a3 3 0 0 0 2.9-3.2l-.6-6.2A4 4 0 0 0 17.3 5z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="cut" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="palette" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.4 3.4A2 2 0 0 1 12 22zM7.5 11h.01M10.5 7h.01M15.5 7.5h.01"/></symbol>
+  <symbol id="truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1 4h14v12H1zM15 9h4l4 4v3h-8M5.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </g>
+</svg>
+
+<div class="scrollbar" id="scrollbar" aria-hidden="true"></div>
+<div class="announce" aria-label="معلومات">
+  <div class="track">
+    <span><svg><use href="#lock"/></svg>عربون والباقي كي توصلك</span><span><svg><use href="#box"/></svg>تجي واجدة، بلا تركيب</span><span><svg><use href="#truck"/></svg>توصيل للولايات</span><span><svg><use href="#cut"/></svg>تتخدم على حساب طلبيتك</span>
+    <span aria-hidden="true"><svg><use href="#lock"/></svg>عربون والباقي كي توصلك</span><span aria-hidden="true"><svg><use href="#box"/></svg>تجي واجدة، بلا تركيب</span><span aria-hidden="true"><svg><use href="#truck"/></svg>توصيل للولايات</span><span aria-hidden="true"><svg><use href="#cut"/></svg>تتخدم على حساب طلبيتك</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.webp" alt="ANIS DECO" width="40" height="40"><b class="gold ltr">ANIS DECO</b></a>
+    <a class="btn btn-wa" href="#order"><svg class="i"><use href="#wa"/></svg>اطلب الآن</a>
+  </div>
+</header>
+
+<!-- social proof toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <img id="tImg" src="assets/thumb-1.webp" alt="" width="52" height="52">
+  <div><b id="tTitle"></b><small><svg><use href="#check"/></svg><span id="tSub"></span></small></div>
+  <button class="x" id="tClose" aria-label="سكّر">×</button>
+  <span class="bar"></span>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><svg><use href="#star"/></svg><span class="ltr">TABLE OF MILLIONAIRES</span></span>
+      <h1><span class="line"><span>طابلة وحدة…</span></span><span class="line"><span>وتولّي البلاصة تاعك <span class="gold">حديث كل واحد يدخلها</span></span></span></h1>
+      <p class="lead">زجاج قاوي، مراية تبان بلا نهاية وضو LED يبدّل الألوان. للصالون، للبيرو، للمحل ولا كادو يبقى في البال. والداخل تعمّرو بواش تحب.</p>
+      <div class="chips">
+        <span class="chip-b"><svg><use href="#shield"/></svg>زجاج قاوي</span>
+        <span class="chip-b"><svg><use href="#bulb"/></svg>ضو LED يبدّل الألوان</span>
+        <span class="chip-b"><svg><use href="#inf"/></svg>مراية بلا نهاية</span>
+        <span class="chip-b"><svg><use href="#box"/></svg>تجي واجدة</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-gold btn-shine" href="#order">اختار القياس واطلب</a>
+        <a class="btn btn-ghost" href="#gallery"><svg class="i"><use href="#cam"/></svg>شوف طلبيات زبائننا</a>
+      </div>
+      <p class="assure"><svg><use href="#lock"/></svg>عربون باش نبداو الخدمة، والباقي تخلّصو كي توصلك وتشوفها بعينيك.</p>
+    </div>
+    <div class="stage">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="frame"><div class="inner">
+        <img class="poster" id="poster" src="assets/table-loop-poster.webp" alt="TABLE OF MILLIONAIRES في صالون" width="432" height="770" fetchpriority="high">
+      </div></div>
+      <span class="tag-live"><i></i>فيديو حقيقي</span>
+      <div class="float-card fc1"><svg><use href="#bulb"/></svg>ضو يبدّل الألوان</div>
+      <div class="float-card fc2"><svg><use href="#inf"/></svg>عمق بلا نهاية</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOP 6 -->
+<section id="gallery">
+  <div class="wrap center">
+    <span class="eyebrow"><svg><use href="#cam"/></svg>صور حقيقية</span>
+    <h2>من طلبيات <span class="gold">زبائننا الكرام</span></h2>
+    <p class="lead">كل طابلة تتخدم على حساب الطلبية: القياس، الضو والداخل. كليكي على الصورة باش تكبّرها.</p>
+    <div class="bento">
+      <button class="b1 rv" data-full="assets/top-1.webp"><img src="assets/top-1.webp" alt="طابلة بضو ذهبي" loading="lazy" width="720" height="900"><figcaption>ضو ذهبي</figcaption></button>
+      <button class="b2 rv" style="--d:.06s" data-full="assets/top-2.webp"><img src="assets/top-2.webp" alt="طابلة بمراية وضو حمر" loading="lazy" width="720" height="900"><figcaption>مراية بضو حمر</figcaption></button>
+      <button class="b3 rv" style="--d:.12s" data-full="assets/top-3.webp"><img src="assets/top-3.webp" alt="طابلة في صالون أبيض" loading="lazy" width="720" height="900"><figcaption>صالون أبيض</figcaption></button>
+      <button class="b4 rv" style="--d:.18s" data-full="assets/top-4.webp"><img src="assets/top-4.webp" alt="طابلة بضو زرق وحمر" loading="lazy" width="720" height="900"><figcaption>ضو زرق وحمر</figcaption></button>
+      <button class="b5 rv" style="--d:.24s" data-full="assets/top-5.webp"><img src="assets/top-5.webp" alt="طابلة في صالون بالكانابي" loading="lazy" width="720" height="900"><figcaption>صالون كلاسيك</figcaption></button>
+      <button class="b6 rv" style="--d:.3s" data-full="assets/top-6.webp"><img src="assets/top-6.webp" alt="طابلة زجاج شفاف" loading="lazy" width="720" height="900"><figcaption>زجاج شفاف</figcaption></button>
+    </div>
+  </div>
+</section>
+<dialog class="lightbox" id="lb"><button class="close" aria-label="سكّر">×</button><img id="lbImg" src="" alt="صورة طلبية زبون"></dialog>
+
+<!-- WHO -->
+<section>
+  <div class="wrap center">
+    <span class="eyebrow">لمن هاد الطابلة؟</span>
+    <h2>لكل بلاصة تستاهل <span class="gold">تتشاف</span></h2>
+    <p class="lead">ماشي لازم تبدّل الديكور كامل. قطعة وحدة في الوسط، وكل عين تطيح عليها.</p>
+    <div class="who">
+      <article class="card rv"><div class="ic"><svg><use href="#home"/></svg></div><h3>للدار والضياف</h3><p>الضياف يدخلو ويشوفو. خلّي أوّل حاجة تطيح عليها عينيهم تكون حديث القعدة.</p></article>
+      <article class="card rv" style="--d:.08s"><div class="ic"><svg><use href="#gift"/></svg></div><h3>كادو ما يتنساش</h3><p>ماشي كادو يتحط في الكارطونة. كادو يتحط في وسط الدار ويتشاف كل نهار.</p></article>
+      <article class="card rv" style="--d:.16s"><div class="ic"><svg><use href="#brief"/></svg></div><h3>للبيرو والمحل</h3><p>الزبون يحكم على المستوى من أوّل نظرة. قطعة تعطي هيبة للبلاصة تاعك.</p></article>
+      <article class="card rv" style="--d:.24s"><div class="ic"><svg><use href="#pad"/></svg></div><h3>لشومبرة الألعاب</h3><p>ضو يبدّل الألوان مع الجو تاعك. الشومبرة تولّي ستوديو.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- LED -->
+<section class="led" id="led">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow"><svg><use href="#bulb"/></svg>جرّب بروحك</span><h2>اختار اللون… وشوف الفرق</h2></div>
+    <div class="led-grid">
+      <div class="led-view rv" id="ledView"><img id="ledImg" src="assets/infinity.webp" alt="تأثير المراية بلا نهاية بالضو" loading="lazy" width="720" height="405"></div>
+      <div class="rv">
+        <p class="lead" style="color:var(--color-text)">ضو LED RGB في القاعدة، والمراية تعاودو مرات ومرات… تحس بلي الطابلة فيها عمق بلا نهاية.</p>
+        <div class="swatches" role="group" aria-label="لون الضو">
+          <button class="sw" style="--c:#3aa0ff" data-h="0" data-c="#3aa0ff" aria-pressed="true" aria-label="زرق"></button>
+          <button class="sw" style="--c:#8b5cff" data-h="45" data-c="#8b5cff" aria-pressed="false" aria-label="بنفسجي"></button>
+          <button class="sw" style="--c:#ff3b5c" data-h="140" data-c="#ff3b5c" aria-pressed="false" aria-label="حمر"></button>
+          <button class="sw" style="--c:#e2b857" data-h="180" data-c="#e2b857" aria-pressed="false" aria-label="ذهبي"></button>
+          <button class="sw" style="--c:#3ddc97" data-h="250" data-c="#3ddc97" aria-pressed="false" aria-label="أخضر"></button>
+          <button class="sw auto" data-h="auto" aria-pressed="false" aria-label="يبدّل وحدو"></button>
+        </div>
+        <div class="feats">
+          <div class="feat"><svg><use href="#shield"/></svg><div><b>زجاج قاوي وشفاف</b><span>صندوق زجاج من الفوق، تشوف الداخل من كل جيهة.</span></div></div>
+          <div class="feat"><svg><use href="#palette"/></svg><div><b>الداخل على ذوقك</b><span>ورد، شموع، بارفانات، ساعات، صاكوات، تصاور العايلة… ولا فلوس ديكور.</span></div></div>
+          <div class="feat"><svg><use href="#box"/></svg><div><b>تجي واجدة</b><span>بلا تركيب وبلا تعب: تحطها وتشعلها.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIZES -->
+<section class="light" id="sizes">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">القياسات والأسعار</span><h2>ثلاث قياسات… اختار اللي يليق للبلاصة</h2><p class="lead">كليكي على القياس، والأبعاد يتبدّلو على الصورة.</p></div>
+    <div class="size-grid">
+      <div class="dim" id="dim">
+        <img src="assets/table-dim.webp" alt="الطابلة بالأبعاد: الطول والعرض والعلو" width="900" height="900" loading="lazy">
+        <svg viewBox="0 0 1000 1000" aria-hidden="true">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#B8892B"/></marker></defs>
+          <line class="arrow" x1="350" y1="978" x2="905" y2="700" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <line class="arrow" x1="636" y1="146" x2="914" y2="330" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <line class="arrow" x1="935" y1="365" x2="930" y2="648" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <g class="lbl" transform="translate(628 900) rotate(-27)"><rect x="-125" y="-30" width="250" height="60" rx="30"/><text id="lL">الطول</text></g>
+          <g class="lbl" transform="translate(745 180) rotate(34)"><rect x="-125" y="-30" width="250" height="60" rx="30"/><text id="lW">العرض</text></g>
+          <g class="lbl" transform="translate(860 506)"><rect x="-115" y="-30" width="230" height="60" rx="30"/><text id="lH">العلو</text></g>
+        </svg>
+      </div>
+      <div>
+        <div class="sizes-list" role="radiogroup" aria-label="القياس" data-group="a"></div>
+        <p class="note">الطول × العرض · العلو. ما عرفتش واش يليق؟ قولنا وين حاب تحطها ونعاونوك تختار.</p>
+        <a class="btn btn-gold" style="width:100%;margin-top:14px" href="#order">نكمّل الطلب بهاد القياس</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW + DEPOSIT -->
+<section>
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">كيفاش تطلب؟</span><h2>أربع خطوات وتوصلك <span class="gold">لباب الدار</span></h2></div>
+    <div class="steps">
+      <div class="step rv"><b>اختار القياس</b><p>صغيرة، متوسطة ولا كبيرة.</p></div>
+      <div class="step rv" style="--d:.08s"><b>ابعث الطلب</b><p>الطلب يوصلنا في الواتساب ونأكّدو معاك كلش.</p></div>
+      <div class="step rv" style="--d:.16s"><b>العربون</b><p>باش نبداو نخدمو الطابلة تاعك أنتَ.</p></div>
+      <div class="step rv" style="--d:.24s"><b>الباقي كي توصلك</b><p>تشوفها بعينيك وبعدها تخلّص الباقي.</p></div>
+    </div>
+    <div class="deposit rv">
+      <div><span class="eyebrow">علاش العربون؟</span><h3 style="margin-top:12px">خاطر الطابلة تاعك تتخدم <span class="gold">غير ليك أنتَ</span></h3><p class="lead" style="margin-top:8px">ماشي ستوك واجد نبيعوه لأي واحد. العربون يأكّد الطلبية ويخلّينا نبداو الخدمة تاعك.</p></div>
+      <div class="dep-list">
+        <div><svg><use href="#cut"/></svg><span>الزجاج يتقصّ على القياس اللي تختارو</span></div>
+        <div><svg><use href="#bulb"/></svg><span>الضو والمراية يتركّبو على الطابلة تاعك</span></div>
+        <div><svg><use href="#palette"/></svg><span>التفاصيل والداخل على حساب ذوقك</span></div>
+        <div><svg><use href="#check"/></svg><b style="color:var(--color-ok)">والباقي ما تخلّصو حتى توصلك وتشوفها.</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="light" id="order">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">الطلب</span><h2>اطلب الطابلة تاعك في دقيقة</h2><p class="lead">3 خطوات صغار، والطلب يوصلنا مباشرة في الواتساب.</p></div>
+    <div class="co-grid">
+      <form class="form" id="f" novalidate autocomplete="on">
+        <div class="prog" aria-hidden="true">
+          <div class="s on" data-p="0"><span class="n">1</span><span>القياس</span></div><span class="ln"></span>
+          <div class="s" data-p="1"><span class="n">2</span><span>الطلبية</span></div><span class="ln"></span>
+          <div class="s" data-p="2"><span class="n">3</span><span>معلوماتك</span></div>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset class="fs on">
+          <legend class="sr">القياس</legend>
+          <h3>اختار القياس</h3><p class="sub">السعر يبان في الملخص مباشرة.</p>
+          <div class="q"><div class="sizes-list" role="radiogroup" aria-label="القياس" data-group="b"></div></div>
+          <div class="q"><span class="ql">وين حاب تحطها؟</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="place" value="الصالون" checked><span>الصالون</span></label>
+              <label class="opt"><input type="radio" name="place" value="الشومبرة"><span>الشومبرة</span></label>
+              <label class="opt"><input type="radio" name="place" value="البيرو"><span>البيرو</span></label>
+              <label class="opt"><input type="radio" name="place" value="المحل / العيادة"><span>المحل / العيادة</span></label>
+            </div></div>
+          <div class="navb"><button type="button" class="btn btn-gold" data-next>التالي</button></div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="sr">الطلبية</legend>
+          <h3>الطلبية</h3><p class="sub">باش نحضّرولك الطابلة كيما تحب.</p>
+          <div class="q"><span class="ql">الطابلة…</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="for" value="ليا أنا" checked><span><svg><use href="#home"/></svg>ليا أنا</span></label>
+              <label class="opt"><input type="radio" name="for" value="كادو"><span><svg><use href="#gift"/></svg>كادو</span></label>
+            </div></div>
+          <div class="q" id="qOcc" hidden><label for="occ">المناسبة</label>
+            <select id="occ" name="occ"><option>عيد ميلاد</option><option>دار جديدة</option><option>نجاح / الباك</option><option>افتتاح محل / بيرو</option><option>للوالدين</option><option>مناسبة أخرى</option></select></div>
+          <div class="q"><span class="ql">لون الضو اللي يعجبك</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="color" value="يبدّل الألوان (RGB)" checked><span>يبدّل الألوان</span></label>
+              <label class="opt"><input type="radio" name="color" value="ذهبي"><span>ذهبي</span></label>
+              <label class="opt"><input type="radio" name="color" value="زرق"><span>زرق</span></label>
+              <label class="opt"><input type="radio" name="color" value="حمر"><span>حمر</span></label>
+            </div></div>
+          <div class="q"><span class="ql">واش تحب تحط الداخل؟</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="fill" value="فلوس ديكور" checked><span>فلوس ديكور</span></label>
+              <label class="opt"><input type="radio" name="fill" value="ورد وشموع"><span>ورد وشموع</span></label>
+              <label class="opt"><input type="radio" name="fill" value="حوايجي (ساعات، بارفانات…)"><span>حوايجي أنا</span></label>
+              <label class="opt"><input type="radio" name="fill" value="مازال ما قررتش"><span>مازال ما قررتش</span></label>
+            </div></div>
+          <div class="q" id="qWhen"><span class="ql">وقتاش تحتاجها؟</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="when" value="في أقرب وقت"><span>في أقرب وقت</span></label>
+              <label class="opt"><input type="radio" name="when" value="هاد الشهر"><span>هاد الشهر</span></label>
+              <label class="opt"><input type="radio" name="when" value="مازال نشوف"><span>مازال نشوف</span></label>
+            </div><p class="err">اختار وقتاش تحتاجها.</p></div>
+          <div class="navb"><button type="button" class="btn back" data-prev>رجوع</button><button type="button" class="btn btn-gold" data-next>التالي</button></div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="sr">معلوماتك</legend>
+          <h3>معلوماتك</h3><p class="sub">باش نتصلو بيك ونأكّدو الطلبية. ما نعطيوهاش لحتى واحد.</p>
+          <div class="row2">
+            <div class="q" id="qName"><label for="name">الاسم واللقب</label><input id="name" name="name" type="text" autocomplete="name" required><p class="err">اكتب الاسم واللقب (حروف برك).</p></div>
+            <div class="q" id="qPhone"><label for="phone">رقم الهاتف</label><div class="field"><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="06 61 23 45 67" maxlength="14" required><span class="badge-op" id="op"></span></div><p class="help">رقم جزائري يبدا بـ 05 ولا 06 ولا 07.</p><p class="err">الرقم ماشي صحيح (10 أرقام، يبدا بـ 05 / 06 / 07).</p></div>
+          </div>
+          <div class="q"><label class="agree" style="background:#fff;border-color:var(--cream-300)"><input type="checkbox" id="sameWa" checked><span>نفس الرقم فيه الواتساب</span></label></div>
+          <div class="q" id="qWa" hidden><label for="wa2">رقم الواتساب</label><input id="wa2" name="wa2" type="tel" inputmode="numeric" maxlength="14" placeholder="07 70 12 34 56"><p class="err">رقم الواتساب ماشي صحيح.</p></div>
+          <div class="row2">
+            <div class="q" id="qWil"><label for="wilaya">الولاية</label><select id="wilaya" name="wilaya" required></select><p class="err">اختار الولاية.</p></div>
+            <div class="q" id="qCom"><label for="commune">البلدية</label><input id="commune" name="commune" type="text" required><p class="err">اكتب البلدية.</p></div>
+          </div>
+          <div class="q"><span class="ql">التوصيل</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="ship" value="للدار" checked><span><svg><use href="#home"/></svg>للدار</span></label>
+              <label class="opt"><input type="radio" name="ship" value="للبيرو تاع التوصيل"><span><svg><use href="#truck"/></svg>للبيرو تاع التوصيل</span></label>
+            </div></div>
+          <div class="q"><span class="ql">وقتاش نعيطولك؟</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="call" value="الصباح"><span>الصباح</span></label>
+              <label class="opt"><input type="radio" name="call" value="العشية" checked><span>العشية</span></label>
+              <label class="opt"><input type="radio" name="call" value="الليل"><span>الليل</span></label>
+            </div></div>
+          <div class="q" id="qAgree"><label class="agree"><input type="checkbox" id="agree"><span>فهمت بلي الطابلة تتخدم <b>غير ليا</b>، ونوافق ندفع <b id="agreeDep">العربون</b> باش تبدا الخدمة، والباقي كي توصلني.</span></label><p class="err">لازم توافق على العربون باش نبداو الخدمة.</p></div>
+          <div class="navb"><button type="button" class="btn back" data-prev>رجوع</button><button type="submit" class="btn btn-wa" id="sendBtn"><svg class="i"><use href="#wa"/></svg>ابعث الطلب في الواتساب</button></div>
+        </fieldset>
+
+        <div class="done" id="done" role="status" aria-live="polite">
+          <div class="ok"><svg><use href="#check"/></svg></div>
+          <h3 style="font-size:23px">الطلب تاعك واجد</h3>
+          <div class="code ltr" id="code"></div>
+          <ol><li>ابعث الميساج اللي تحلّ في الواتساب.</li><li>نأكّدو معاك القياس والتوصيل والعربون.</li><li>نبداو الخدمة، والباقي كي توصلك.</li></ol>
+          <div class="btns">
+            <a class="btn btn-wa" id="waAgain" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>فتح الواتساب</a>
+            <button type="button" class="btn back" id="copyBtn" style="background:var(--cream-100)">نسخ الطلب</button>
+            <button type="button" class="btn back" id="editBtn" style="background:transparent">بدّل الطلب</button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="summary" aria-label="ملخص الطلبية">
+        <div class="top"><img src="assets/thumb-1.webp" alt="" width="62" height="62"><div><h3>ملخص الطلبية</h3><span style="color:var(--color-text-muted);font-size:13.5px" class="ltr">TABLE OF MILLIONAIRES</span></div></div>
+        <div class="row"><span>القياس</span><b id="sSize">—</b></div>
+        <div class="row"><span>السعر</span><b id="sPrice">—</b></div>
+        <div class="row"><span>العربون</span><b id="sDep">—</b></div>
+        <div class="row"><span>الباقي كي توصلك</span><b id="sRest" class="tot">—</b></div>
+        <p class="mini"><svg><use href="#truck"/></svg>سعر التوصيل يتأكّد معاك في الواتساب على حساب الولاية.</p>
+        <p class="mini"><svg><use href="#lock"/></svg>المعلومات تاعك تروح غير لينا في الواتساب.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">أسئلة</span><h2>الأسئلة اللي تتسقسى بزاف</h2></div>
+    <div class="faq">
+      <details><summary>شحال العربون؟ وعلاش؟</summary><p id="faqDep">العربون باش نبداو الخدمة تاعك، خاطر كل طابلة تتخدم على حساب الطلبية (القياس، الضو والداخل). والباقي تخلّصو كي توصلك وتشوفها.</p></details>
+      <details><summary>تجي مركّبة ولا لازم نركّبها؟</summary><p>تجي واجدة، بلا تركيب. تحطها في البلاصة وتشعلها.</p></details>
+      <details><summary>واش نقدر نحط في الداخل؟</summary><p>اللي تحب: فلوس ديكور، ورد، شموع، بارفانات، ساعات، صاكوات، تصاور العايلة…</p></details>
+      <details><summary>الضو يبدّل الألوان؟</summary><p>إيه، ضو LED RGB يبدّل الألوان، وتختار الجو اللي يليق للبلاصة.</p></details>
+      <details><summary>واش من قياس يليق لي؟</summary><p>الصغيرة للبلايص الصغار والشومبرات، المتوسطة للصالون العادي، والكبيرة للصالونات الكبار والبيروات. ابعثلنا صورة البلاصة ونعاونوك تختار.</p></details>
+      <details><summary>التوصيل؟</summary><p>نوصلو للولايات. السعر والأيام يتأكّدو معاك في الواتساب على حساب الولاية والبلدية.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <h2>البلاصة تاعك تستاهل <span class="gold">قطعة كيما هادي</span></h2>
+    <p class="lead" style="margin:0 auto 22px">عربون والباقي كي توصلك. نختارو مع بعض القياس اللي يليق.</p>
+    <a class="btn btn-gold btn-shine" href="#order">اطلب الآن</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><b class="gold ltr">ANIS DECO</b> · TABLE OF MILLIONAIRES · <a class="ltr" style="white-space:nowrap" href="#" id="waFoot">+213 542 12 18 29</a></div></footer>
+
+<div class="sticky" id="sticky">
+  <div class="p">ابتداءً من<b id="fromPrice"></b></div>
+  <a class="btn btn-wa" href="#order"><svg class="i"><use href="#wa"/></svg>اطلب الآن</a>
+</div>
+
+<script>
+/* ================= CONFIG (edit only these) ================= */
+const WA_NUMBER = "213542121829";   // WhatsApp, international format, no +
+const DEPOSIT_DA = null;            // deposit, e.g. 5000 (null = "يتأكّد في الواتساب")
+const BIG_HEIGHT_CM = null;         // height of the big size, e.g. 45
+const META_PIXEL_ID = "";           // Meta Pixel ID ("" = off)
+/* Real orders only (first name + wilaya + size), e.g.
+   { name: "أمينة", wilaya: "باتنة", size: "متوسطة" }
+   While empty, the pop-up shows your real customer photos instead. */
+const REAL_ORDERS = [];
+/* ============================================================ */
+
+const SIZES = {
+  s: { name: "صغيرة", L: 60, W: 30, H: 30, price: 25500 },
+  m: { name: "متوسطة", L: 80, W: 40, H: 40, price: 35500, tag: "الأنسب للصالون" },
+  l: { name: "كبيرة", L: 100, W: 50, H: BIG_HEIGHT_CM, price: 55500 },
+};
+const WILAYAS = ["باتنة","أدرار","الشلف","الأغواط","أم البواقي","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+const PHOTO_PROOF = [
+  ["assets/thumb-1.webp", "طابلة بضو ذهبي", "من طلبيات زبائننا الكرام"],
+  ["assets/thumb-2.webp", "طابلة بمراية وضو حمر", "من طلبيات زبائننا الكرام"],
+  ["assets/thumb-3.webp", "طابلة في صالون أبيض", "من طلبيات زبائننا الكرام"],
+  ["assets/thumb-4.webp", "ضو زرق وحمر في الليل", "من طلبيات زبائننا الكرام"],
+  ["assets/thumb-5.webp", "طابلة في صالون كلاسيك", "من طلبيات زبائننا الكرام"],
+  ["assets/thumb-6.webp", "زجاج شفاف وداخل معمّر", "من طلبيات زبائننا الكرام"],
+];
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const fmt = n => n.toLocaleString("de-DE") + " دج";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dims = S => `<bdi dir="ltr">${S.L}×${S.W}</bdi> سم` + (S.H ? ` · العلو ${S.H} سم` : "");
+const waLink = t => `https://wa.me/${WA_NUMBER}` + (t ? `?text=${encodeURIComponent(t)}` : "");
+$("#waFoot").href = waLink("السلام عليكم، حاب نسقسي على TABLE OF MILLIONAIRES");
+$("#fromPrice").textContent = fmt(SIZES.s.price);
+if (DEPOSIT_DA) {
+  $("#agreeDep").textContent = `عربون ${fmt(DEPOSIT_DA)}`;
+  $("#faqDep").textContent = `العربون ${fmt(DEPOSIT_DA)} باش نبداو الخدمة تاعك، خاطر كل طابلة تتخدم على حساب الطلبية. والباقي تخلّصو كي توصلك وتشوفها.`;
+}
+
+/* ---------- hero loop: poster first, video after the page has loaded (fast on 3G/4G) ---------- */
+addEventListener("load", () => {
+  if (navigator.connection && navigator.connection.saveData) return;
+  const v = document.createElement("video");
+  Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto", poster: "assets/table-loop-poster.webp" });
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-label", "فيديو الطابلة في صالون");
+  v.src = "assets/table-loop.mp4";
+  v.addEventListener("playing", () => { $("#poster").replaceWith(v); }, { once: true });
+  v.style.cssText = "position:absolute;opacity:0;pointer-events:none;width:1px;height:1px";
+  document.body.appendChild(v); v.play().catch(() => {});
+  v.addEventListener("playing", () => { v.style.cssText = ""; }, { once: true });
+});
+
+/* ---------- size cards (rendered in 2 places, kept in sync) ---------- */
+$$(".sizes-list").forEach(list => {
+  const g = list.dataset.group;
+  list.innerHTML = Object.entries(SIZES).map(([k, S]) => `
+    <label class="size" data-size="${k}"><input type="radio" name="size_${g}" value="${k}"><span class="dot"></span>${S.tag ? `<span class="tag">${S.tag}</span>` : ""}
+      <span><span class="nm">${S.name}</span><br><span class="dm">${dims(S)}</span></span>
+      <span class="pr">${S.price.toLocaleString("de-DE")} <small>دج</small></span></label>`).join("");
+});
+let size = "m";
+function setSize(k) {
+  size = k; const S = SIZES[k];
+  $$(".size").forEach(c => { const on = c.dataset.size === k; c.classList.toggle("on", on); c.querySelector("input").checked = on; });
+  $("#lL").textContent = `الطول ${S.L} سم`; $("#lW").textContent = `العرض ${S.W} سم`; $("#lH").textContent = S.H ? `العلو ${S.H} سم` : "العلو";
+  $("#sSize").innerHTML = `${S.name} (<bdi dir="ltr">${S.L}×${S.W}</bdi>)`; $("#sPrice").textContent = fmt(S.price);
+  $("#sDep").textContent = DEPOSIT_DA ? fmt(DEPOSIT_DA) : "يتأكّد في الواتساب";
+  $("#sRest").textContent = DEPOSIT_DA ? fmt(S.price - DEPOSIT_DA) : "السعر − العربون";
+  save();
+}
+document.addEventListener("change", e => { if (e.target.name && e.target.name.startsWith("size_")) setSize(e.target.value); });
+
+/* ---------- LED colour playground ---------- */
+let autoT = null;
+$$(".sw").forEach(b => b.addEventListener("click", () => {
+  $$(".sw").forEach(x => x.setAttribute("aria-pressed", x === b));
+  clearInterval(autoT);
+  const apply = (h, c) => { $("#ledImg").style.filter = `hue-rotate(${h}deg) saturate(1.2)`; $("#ledView").style.setProperty("--glow", c); };
+  if (b.dataset.h === "auto") { const seq = $$(".sw:not(.auto)"); let i = 0; const go = () => { const s = seq[i++ % seq.length]; apply(s.dataset.h, s.dataset.c); }; go(); autoT = setInterval(go, 1400); }
+  else apply(b.dataset.h, b.dataset.c);
+}));
+
+/* ---------- gallery lightbox ---------- */
+const lb = $("#lb");
+$$(".bento button").forEach(b => b.addEventListener("click", () => { $("#lbImg").src = b.dataset.full; $("#lbImg").alt = b.querySelector("img").alt; lb.showModal(); }));
+lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("close")) lb.close(); });
+
+/* ---------- checkout ---------- */
+const form = $("#f"), steps = $$(".fs"); let cur = 0; const t0 = Date.now(); let started = false;
+$("#wilaya").innerHTML = `<option value="">— اختار الولاية —</option>` + WILAYAS.map((w, i) => `<option>${w}</option>${i === 0 ? '<option disabled>──────────</option>' : ""}`).join("");
+const val = n => { const first = form.querySelector(`[name="${n}"]`); if (!first) return ""; if (first.type === "radio") { const c = form.querySelector(`[name="${n}"]:checked`); return c ? c.value : ""; } return first.value.trim(); };
+const digits = s => s.replace(/\D/g, "").replace(/^213/, "0");
+const phoneOk = p => /^0[567]\d{8}$/.test(p) && !/^0[567](\d)\1{7}$/.test(p) && !/^0[567]12345678$/.test(p);
+const OPS = { "5": "Ooredoo", "6": "Mobilis", "7": "Djezzy" };
+const nameOk = s => /^[\p{L}\s'.-]{3,}$/u.test(s) && /\p{L}{2,}/u.test(s);
+function fmtPhone(el) { const d = digits(el.value).slice(0, 10); el.value = d.replace(/^(\d{2})(\d{0,2})(\d{0,2})(\d{0,2})(\d{0,2}).*/, (m, a, b, c, d2, e) => [a, b, c, d2, e].filter(Boolean).join(" ")); return d; }
+function mark(q, bad) { q.classList.toggle("bad", bad); q.classList.toggle("good", !bad); return !bad; }
+function show(i) {
+  cur = i; steps.forEach((s, k) => s.classList.toggle("on", k === i));
+  $$(".prog .s").forEach((p, k) => { p.classList.toggle("on", k === i); p.classList.toggle("ok", k < i); });
+  $("#order").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+function check(i) {
+  let ok = true;
+  if (i === 1) ok = mark($("#qWhen"), !val("when"));
+  if (i === 2) {
+    const r = [
+      mark($("#qName"), !nameOk(val("name"))),
+      mark($("#qPhone"), !phoneOk(digits(val("phone")))),
+      $("#sameWa").checked ? true : mark($("#qWa"), !phoneOk(digits(val("wa2")))),
+      mark($("#qWil"), !val("wilaya")),
+      mark($("#qCom"), val("commune").length < 2),
+      mark($("#qAgree"), !$("#agree").checked),
+    ];
+    ok = r.every(Boolean);
+  }
+  if (!ok) { const f = steps[i].querySelector(".q.bad input,.q.bad select"); if (f) f.focus(); if (navigator.vibrate) navigator.vibrate(60); }
+  return ok;
+}
+$$("[data-next]").forEach(b => b.addEventListener("click", () => { if (check(cur)) show(cur + 1); }));
+$$("[data-prev]").forEach(b => b.addEventListener("click", () => show(cur - 1)));
+form.addEventListener("change", e => {
+  if (e.target.name === "for") $("#qOcc").hidden = val("for") !== "كادو";
+  if (e.target.name === "when") $("#qWhen").classList.remove("bad");
+  if (e.target.id === "agree") $("#qAgree").classList.toggle("bad", !e.target.checked);
+  if (e.target.id === "sameWa") $("#qWa").hidden = e.target.checked;
+  if (e.target.id === "wilaya") mark($("#qWil"), !val("wilaya"));
+  save();
+});
+form.addEventListener("focusin", () => { if (!started) { started = true; if (window.fbq) fbq("track", "InitiateCheckout"); } }, { once: false });
+$("#phone").addEventListener("input", e => { const d = fmtPhone(e.target); const op = OPS[d[1]]; $("#op").textContent = op || ""; $("#op").classList.toggle("show", !!op && d.length > 1); if (d.length === 10) mark($("#qPhone"), !phoneOk(d)); else $("#qPhone").classList.remove("bad", "good"); save(); });
+$("#wa2").addEventListener("input", e => fmtPhone(e.target));
+$("#name").addEventListener("blur", () => { if (val("name")) mark($("#qName"), !nameOk(val("name"))); });
+$("#name").addEventListener("input", () => $("#qName").classList.remove("bad"));
+$("#commune").addEventListener("input", () => $("#qCom").classList.remove("bad"));
+
+/* keep what the client typed */
+function save() { try { const d = { size }; ["name", "phone", "wilaya", "commune", "occ"].forEach(k => d[k] = $("#" + k).value); ["place", "for", "fill", "when", "color", "ship", "call"].forEach(k => d[k] = val(k)); localStorage.setItem("tom2", JSON.stringify(d)); } catch (e) {} }
+function load() { try { const d = JSON.parse(localStorage.getItem("tom2") || "{}"); ["name", "phone", "wilaya", "commune", "occ"].forEach(k => { if (d[k]) $("#" + k).value = d[k]; }); ["place", "for", "fill", "when", "color", "ship", "call"].forEach(k => { const e = form.querySelector(`[name="${k}"][value="${d[k]}"]`); if (e) e.checked = true; }); $("#qOcc").hidden = val("for") !== "كادو"; if (d.size && SIZES[d.size]) size = d.size; } catch (e) {} }
+
+/* lead score: A = answer first */
+function score() { let s = 0; if (val("when") === "في أقرب وقت") s += 3; else if (val("when") === "هاد الشهر") s += 2; if (val("fill") !== "مازال ما قررتش") s += 1; if (val("for") === "كادو") s += 1; if (size !== "s") s += 1; return s >= 5 ? "A" : s >= 3 ? "B" : "C"; }
+function source() { const p = new URLSearchParams(location.search); if (p.get("utm_source")) return [p.get("utm_source"), p.get("utm_campaign"), p.get("utm_content")].filter(Boolean).join(" / "); if (p.get("fbclid")) return "Facebook / Instagram"; if (p.get("ttclid")) return "TikTok"; try { return document.referrer ? new URL(document.referrer).hostname : "مباشر"; } catch (e) { return "مباشر"; } }
+let lastMsg = "", sending = false;
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (sending || !check(2)) return;
+  if (form.website.value || Date.now() - t0 < 4000) return;   // bot guard
+  sending = true;
+  const S = SIZES[size], ph = digits(val("phone")), wa = $("#sameWa").checked ? ph : digits(val("wa2"));
+  const code = `TOM-${score()}-${Date.now().toString(36).slice(-5).toUpperCase()}`;
+  lastMsg = [
+    "السلام عليكم، حاب نطلب TABLE OF MILLIONAIRES ✨", "",
+    `🧾 رقم الطلب: ${code}`,
+    `📏 القياس: ${S.name} (${S.L}×${S.W} سم${S.H ? "، العلو " + S.H : ""})`,
+    `💰 السعر: ${fmt(S.price)}`,
+    `💡 الضو: ${val("color")}`,
+    `📍 البلاصة: ${val("place")}`,
+    `🎁 الطابلة: ${val("for")}${val("for") === "كادو" ? " · " + $("#occ").value : ""}`,
+    `✨ الداخل: ${val("fill")}`,
+    `⏱️ وقتاش: ${val("when")}`, "",
+    `👤 الاسم: ${val("name")}`,
+    `📞 الهاتف: ${ph}${wa !== ph ? " · واتساب: " + wa : ""}`,
+    `🏙️ الولاية: ${val("wilaya")} · البلدية: ${val("commune")}`,
+    `🚚 التوصيل: ${val("ship")} · نعيطولو: ${val("call")}`, "",
+    `✅ موافق على العربون${DEPOSIT_DA ? " (" + fmt(DEPOSIT_DA) + ")" : ""} والباقي كي توصلني.`,
+    `🔎 المصدر: ${source()}`,
+  ].join("\n");
+  const url = waLink(lastMsg);
+  const b = $("#sendBtn"); b.disabled = true; b.innerHTML = '<span class="spin"></span>نحضّرو الطلب…';
+  if (window.fbq) fbq("track", "Lead", { value: S.price, currency: "DZD", content_name: "TABLE OF MILLIONAIRES " + S.name });
+  setTimeout(() => {
+    steps.forEach(s => s.classList.remove("on")); $(".prog").style.display = "none";
+    $("#code").textContent = code; $("#waAgain").href = url; $("#done").classList.add("on");
+    location.href = url; sending = false;
+  }, 500);
+});
+$("#copyBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(lastMsg); $("#copyBtn").textContent = "تنسخ ✓"; } catch (e) {} });
+$("#editBtn").addEventListener("click", () => { $("#done").classList.remove("on"); $(".prog").style.display = ""; const b = $("#sendBtn"); b.disabled = false; b.innerHTML = '<svg class="i"><use href="#wa"/></svg>ابعث الطلب في الواتساب'; show(0); });
+
+/* ---------- social-proof pop-up (slides in from the left) ---------- */
+const toast = $("#toast"); let ti = 0, tTimer, tOff = false, formSeen = false;
+const items = REAL_ORDERS.length
+  ? REAL_ORDERS.map((o, i) => [`assets/thumb-${(i % 6) + 1}.webp`, `${o.name} من ${o.wilaya}`, `طلب طابلة ${o.size}`])
+  : PHOTO_PROOF;
+function nextToast() {
+  if (tOff || formSeen || document.hidden) return schedule(8000);
+  const [img, t, s] = items[ti++ % items.length];
+  $("#tImg").src = img; $("#tTitle").textContent = t; $("#tSub").textContent = s;
+  toast.classList.remove("show"); void toast.offsetWidth; toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 6000);
+  schedule(14000);
+}
+function schedule(ms) { clearTimeout(tTimer); tTimer = setTimeout(nextToast, ms); }
+$("#tClose").addEventListener("click", () => { tOff = true; toast.classList.remove("show"); });
+schedule(7000);
+
+/* ---------- scroll: progress bar, sticky bar, reveals ---------- */
+const sticky = $("#sticky"), bar = $("#scrollbar");
+new IntersectionObserver(es => { formSeen = es[0].isIntersecting; if (formSeen) toast.classList.remove("show"); onScroll(); }).observe($("#order"));
+function onScroll() { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight)})`; sticky.classList.toggle("show", scrollY > 650 && !formSeen); }
+addEventListener("scroll", onScroll, { passive: true });
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .15 });
+$$(".rv,.dim").forEach(el => io.observe(el));
+
+/* ---------- optional Meta Pixel ---------- */
+if (META_PIXEL_ID) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq("init", META_PIXEL_ID); fbq("track", "PageView"); }
+
+load(); setSize(size);
+</script>
+</body>
+</html>
