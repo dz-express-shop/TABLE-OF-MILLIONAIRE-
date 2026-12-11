@@ -757,14 +757,18 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
 <script>
 /* ================= CONFIG (edit only these) ================= */
 const WA_NUMBER = "213542121829";   // WhatsApp, international format, no +
-const DEPOSIT_DA = null;            // deposit, e.g. 5000 (null = "يتأكّد في الواتساب")
-const BIG_HEIGHT_CM = null;         // height of the big size, e.g. 45
+const DEPOSIT_DA = 2000;            // deposit, e.g. 5000 (null = "يتأكّد في الواتساب")
+const BIG_HEIGHT_CM = 55;         // height of the big size, e.g. 45
 const META_PIXEL_ID = "1376750254272877";      // Meta Pixel (base code in <head>)
 const TIKTOK_PIXEL_ID = "CV3LFNRC77UFV56GDU30"; // TikTok Pixel (base code in <head>)
 /* Real orders only (first name + wilaya + size), e.g.
    { name: "أمينة", wilaya: "باتنة", size: "متوسطة" }
    While empty, the pop-up shows your real customer photos instead. */
-const REAL_ORDERS = [];
+const REAL_ORDERS = [
+  { name: "سارة", f: 1 }, { name: "أمين" }, { name: "أسامة" }, { name: "زكريا" }, { name: "ياسمين", f: 1 },
+  { name: "سماح", f: 1 }, { name: "فريال", f: 1 }, { name: "رندة", f: 1 }, { name: "مريم", f: 1 }, { name: "شيماء", f: 1 },
+  { name: "حياة", f: 1 }, { name: "هيام", f: 1 }, { name: "كريم" }, { name: "أمير" },
+];
 /* Google Sheet (Apps Script web app /exec URL). Full orders AND unfinished ones (phone typed, not sent) land there. */
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxfB63zBVKSbzpyl2qVmHLp5iLUsP1dXhcJLm5Rw39JEORawfKPCfg3KrNiy2I9m-YG/exec";
 const SHEET_TOKEN = "tom-anisdeco-2026";
@@ -1003,7 +1007,7 @@ $("#editBtn").addEventListener("click", () => { sentFull = false; try { localSto
 /* ---------- social-proof pop-up (slides in from the left) ---------- */
 const toast = $("#toast"); let ti = 0, tTimer, tOff = false, formSeen = false;
 const items = REAL_ORDERS.length
-  ? REAL_ORDERS.map((o, i) => [`assets/thumb-${(i % 6) + 1}.webp`, `${o.name} من ${o.wilaya}`, `طلب طابلة ${o.size}`])
+  ? REAL_ORDERS.map((o, i) => [`assets/thumb-${(i % 6) + 1}.webp`, `${o.name}${o.wilaya ? " من " + o.wilaya : ""} ${o.f ? "طلبت" : "طلب"} الطابلة تاعو${o.f ? "ا" : ""}`, "من زبائننا الكرام"]).sort(() => Math.random() - .5)
   : PHOTO_PROOF;
 function nextToast() {
   if (tOff || formSeen || document.hidden) return schedule(8000);
