@@ -14,7 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- font loads without blocking the first paint (system font shows first) -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&text=ANISDECOTABLFMR%20&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <style>
 /* ============ TOKENS: primitive -> semantic -> component ============ */
 :root{
@@ -27,7 +28,9 @@
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:72px;
   --radius-sm:12px; --radius-md:18px; --radius-lg:26px; --radius-pill:999px;
   --dur-fast:160ms; --dur-base:260ms; --dur-slow:600ms; --ease-out:cubic-bezier(.2,.7,.2,1); --ease-spring:cubic-bezier(.34,1.56,.64,1);
-  --font-main:"Rubik",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --font-main:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --font-display:"El Messiri","IBM Plex Sans Arabic",Tahoma,serif;
+  --font-brand:"Cinzel","Times New Roman",serif;
 
   /* semantic */
   --color-bg:var(--black-950); --color-surface:var(--black-900); --color-surface-2:var(--black-800);
@@ -59,7 +62,8 @@ a{color:inherit}
 .gold{background:var(--gradient-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 section{padding:var(--space-8) 0;position:relative}
-h1,h2,h3{line-height:1.25;font-weight:800}
+h1,h2,h3{line-height:1.3;font-weight:700;font-family:var(--font-display)}
+.brand b,.eyebrow .ltr,footer b,.brandfont{font-family:var(--font-brand);letter-spacing:.12em}
 h2{font-size:clamp(26px,5.4vw,42px);margin:var(--space-3) 0 var(--space-2)}
 .lead{color:var(--color-text-muted);font-size:17px;max-width:660px}
 .center{text-align:center}.center .lead{margin-inline:auto}
@@ -318,13 +322,65 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
 .sticky .btn{flex:1;min-height:50px}
 @media(min-width:980px){.sticky{display:none}}
 
+/* ============ trust strip ============ */
+.trust{position:relative;margin-top:var(--space-7);display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--color-border);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden}
+@media(min-width:860px){.trust{grid-template-columns:repeat(4,1fr)}}
+.trust div{background:var(--color-surface);padding:18px 16px;display:flex;gap:12px;align-items:center}
+.trust svg{width:30px;height:30px;color:var(--color-primary);flex:none}
+.trust b{display:block;font-size:15.5px;line-height:1.35}
+.trust span{font-size:13px;color:var(--color-text-muted)}
+
+/* ============ story ============ */
+.story{background:linear-gradient(180deg,#0d0d13,var(--color-bg))}
+.story-grid{display:grid;gap:var(--space-6);align-items:center}
+@media(min-width:920px){.story-grid{grid-template-columns:.95fr 1.05fr}}
+.story-img{position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--color-border);box-shadow:var(--shadow-lg)}
+.story-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story-img .cap{position:absolute;inset:auto 14px 14px;background:rgba(10,10,14,.82);backdrop-filter:blur(8px);border:1px solid var(--color-border);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14.5px}
+.story blockquote{font-family:var(--font-display);font-size:clamp(22px,4.4vw,30px);line-height:1.5;margin:var(--space-4) 0;padding-right:18px;border-right:3px solid var(--color-primary)}
+.story p{color:var(--color-text-muted);font-size:17px;margin-bottom:12px}
+.story p strong{color:var(--color-text)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:var(--space-5)}
+.vs div{border-radius:var(--radius-md);padding:14px;font-size:14.5px;line-height:1.5}
+.vs .no{background:rgba(229,72,77,.08);border:1px solid rgba(229,72,77,.3)}
+.vs .yes{background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.35)}
+.vs b{display:block;margin-bottom:6px;font-size:15px}
+
+/* ============ specs ============ */
+.specs{display:grid;gap:0;margin-top:var(--space-6);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;max-width:820px;margin-inline:auto}
+.specs div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:15px 18px;border-bottom:1px solid var(--color-border);background:var(--color-surface)}
+.specs div:nth-child(even){background:var(--color-surface-2)}
+.specs div:last-child{border-bottom:0}
+.specs dt{color:var(--gold-300);font-weight:700}
+.specs dd{color:var(--color-text)}
+@media(max-width:480px){.specs div{grid-template-columns:1fr;gap:2px}}
+
+/* gold dust over the hero */
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(243,213,138,.55) 1px,transparent 1.5px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 60%);-webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 60%);animation:dust 30s linear infinite}
+@keyframes dust{to{background-position:0 -460px}}
+.hero h1{font-weight:700;letter-spacing:0}
+.lead,.card p,.feat span{line-height:1.75}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.dim .arrow{stroke-dashoffset:0}.dim .lbl{opacity:1}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+(function(){var u={};try{u=JSON.parse(localStorage.getItem("tom_user")||"{}")}catch(e){}fbq('init','1376750254272877',u);fbq('track','PageView');})();
+</script>
+<!-- TikTok Pixel -->
+<script>
+!function (w, d, t) {w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('CV3LFNRC77UFV56GDU30');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1376750254272877&ev=PageView&noscript=1"></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2.1 22l5.36-1.4a9.8 9.8 0 0 0 4.58 1.16h.01c5.43 0 9.84-4.4 9.84-9.84A9.8 9.8 0 0 0 12.04 2Zm5.76 14.02c-.24.68-1.42 1.3-1.96 1.36-.5.06-1.13.08-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.57-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48l-.43.5c-.14.15-.29.3-.12.6.17.29.74 1.22 1.6 1.98 1.1.98 2.02 1.28 2.31 1.43.29.14.46.12.63-.07.17-.2.72-.84.92-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.96.94.29.14.48.21.55.33.07.12.07.7-.17 1.38Z"/></symbol>
   <g id="defs" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -357,7 +413,7 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.webp" alt="ANIS DECO" width="40" height="40"><b class="gold ltr">ANIS DECO</b></a>
-    <a class="btn btn-wa" href="#order"><svg class="i"><use href="#wa"/></svg>اطلب الآن</a>
+    <a class="btn btn-wa" href="#order"><svg class="i"><use href="#wa"/></svg>اطلب دروك</a>
   </div>
 </header>
 
@@ -376,7 +432,7 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
     <div>
       <span class="eyebrow"><svg><use href="#star"/></svg><span class="ltr">TABLE OF MILLIONAIRES</span></span>
       <h1><span class="line"><span>طابلة وحدة…</span></span><span class="line"><span>وتولّي البلاصة تاعك <span class="gold">حديث كل واحد يدخلها</span></span></span></h1>
-      <p class="lead">زجاج قاوي، مراية تبان بلا نهاية وضو LED يبدّل الألوان. للصالون، للبيرو، للمحل ولا كادو يبقى في البال. والداخل تعمّرو بواش تحب.</p>
+      <p class="lead">زجاج trempé شفاف، مراية تعاود الضو بلا نهاية، وضو LED يبدّل الألوان كي تحب. تحطها في الوسط… والعينين يروحو ليها وحدهم. للدار، للبيرو، للمحل، ولا كادو ما يتنساش.</p>
       <div class="chips">
         <span class="chip-b"><svg><use href="#shield"/></svg>زجاج قاوي</span>
         <span class="chip-b"><svg><use href="#bulb"/></svg>ضو LED يبدّل الألوان</span>
@@ -397,6 +453,32 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
       <span class="tag-live"><i></i>فيديو حقيقي</span>
       <div class="float-card fc1"><svg><use href="#bulb"/></svg>ضو يبدّل الألوان</div>
       <div class="float-card fc2"><svg><use href="#inf"/></svg>عمق بلا نهاية</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="trust rv">
+      <div><svg><use href="#lock"/></svg><p><b>تشوفها قبل ما تخلّص الباقي</b><span>عربون برك باش نبداو</span></p></div>
+      <div><svg><use href="#cut"/></svg><p><b>تتخدم على حساب طلبيتك</b><span>القياس، الضو والداخل</span></p></div>
+      <div><svg><use href="#box"/></svg><p><b>تجي واجدة</b><span>بلا تركيب، تحطها وتشعلها</span></p></div>
+      <div><svg><use href="#wa"/></svg><p><b>معاك في الواتساب</b><span>من الطلب حتى التوصيل</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="wrap story-grid">
+    <div class="story-img rv"><img src="assets/top-5.webp" alt="الطابلة في وسط صالون" loading="lazy" width="720" height="900"><div class="cap">قطعة وحدة في الوسط… والصالون كامل يتبدّل.</div></div>
+    <div class="rv">
+      <span class="eyebrow">علاش الناس تختارها؟</span>
+      <blockquote>خلّصت بزاف على الدار… بصح كي يدخلو الضياف، واش أوّل حاجة يشوفوها؟</blockquote>
+      <p>الصالون نقي ومرتّب، الكانابي شباب، الستاير مختارين… بصح <strong>ما كاين حتى حاجة تحبس العين</strong>. والفرق بين بلاصة "مليحة" وبلاصة "يتحكى عليها" ساعات يكون قطعة وحدة.</p>
+      <p><strong>TABLE OF MILLIONAIRES</strong> هي هاديك القطعة: تشعل الضو، المراية تعاودو بلا نهاية، والداخل يحكي على الذوق تاعك. في الليل ولا في النهار، تبان.</p>
+      <div class="vs">
+        <div class="no"><b>طابلة عادية</b>تتحط، تتنسى، وما حد يسقسي عليها.</div>
+        <div class="yes"><b>TABLE OF MILLIONAIRES</b>كل واحد يدخل يحبس عندها ويسقسي: منين جبتوها؟</div>
+      </div>
     </div>
   </div>
 </section>
@@ -452,11 +534,27 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
         </div>
         <div class="feats">
           <div class="feat"><svg><use href="#shield"/></svg><div><b>زجاج قاوي وشفاف</b><span>صندوق زجاج من الفوق، تشوف الداخل من كل جيهة.</span></div></div>
-          <div class="feat"><svg><use href="#palette"/></svg><div><b>الداخل على ذوقك</b><span>ورد، شموع، بارفانات، ساعات، صاكوات، تصاور العايلة… ولا فلوس ديكور.</span></div></div>
+          <div class="feat"><svg><use href="#palette"/></svg><div><b>الداخل على ذوقك</b><span>ورد، شموع، بارفانات، ساعات، صاكوات، تصاور العايلة… ولا دراهم ديكور.</span></div></div>
           <div class="feat"><svg><use href="#box"/></svg><div><b>تجي واجدة</b><span>بلا تركيب وبلا تعب: تحطها وتشعلها.</span></div></div>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">التفاصيل كاملة</span><h2>واش كاين في الطابلة؟</h2></div>
+    <dl class="specs rv">
+      <div><dt>الزجاج</dt><dd>زجاج trempé قاوي وشفاف</dd></div>
+      <div><dt>القاعدة</dt><dd>مراية Infinity تعطي عمق بلا نهاية</dd></div>
+      <div><dt>الضو</dt><dd>LED RGB يبدّل الألوان</dd></div>
+      <div><dt>الصندوق</dt><dd>صندوق عرض من الفوق، تعمّرو بواش تحب</dd></div>
+      <div><dt>التركيب</dt><dd>تجي واجدة، بلا تركيب</dd></div>
+      <div><dt>القياسات</dt><dd><bdi dir="ltr">60×30 · 80×40 · 100×50</bdi> سم</dd></div>
+      <div><dt>الخلاص</dt><dd>عربون، والباقي كي توصلك وتشوفها</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -554,7 +652,7 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
             </div></div>
           <div class="q"><span class="ql">واش تحب تحط الداخل؟</span>
             <div class="opts">
-              <label class="opt"><input type="radio" name="fill" value="فلوس ديكور" checked><span>فلوس ديكور</span></label>
+              <label class="opt"><input type="radio" name="fill" value="دراهم ديكور" checked><span>دراهم ديكور</span></label>
               <label class="opt"><input type="radio" name="fill" value="ورد وشموع"><span>ورد وشموع</span></label>
               <label class="opt"><input type="radio" name="fill" value="حوايجي (ساعات، بارفانات…)"><span>حوايجي أنا</span></label>
               <label class="opt"><input type="radio" name="fill" value="مازال ما قررتش"><span>مازال ما قررتش</span></label>
@@ -629,9 +727,11 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
     <div class="faq">
       <details><summary>شحال العربون؟ وعلاش؟</summary><p id="faqDep">العربون باش نبداو الخدمة تاعك، خاطر كل طابلة تتخدم على حساب الطلبية (القياس، الضو والداخل). والباقي تخلّصو كي توصلك وتشوفها.</p></details>
       <details><summary>تجي مركّبة ولا لازم نركّبها؟</summary><p>تجي واجدة، بلا تركيب. تحطها في البلاصة وتشعلها.</p></details>
-      <details><summary>واش نقدر نحط في الداخل؟</summary><p>اللي تحب: فلوس ديكور، ورد، شموع، بارفانات، ساعات، صاكوات، تصاور العايلة…</p></details>
+      <details><summary>واش نقدر نحط في الداخل؟</summary><p>اللي تحب: دراهم ديكور، ورد، شموع، بارفانات، ساعات، صاكوات، تصاور العايلة…</p></details>
       <details><summary>الضو يبدّل الألوان؟</summary><p>إيه، ضو LED RGB يبدّل الألوان، وتختار الجو اللي يليق للبلاصة.</p></details>
       <details><summary>واش من قياس يليق لي؟</summary><p>الصغيرة للبلايص الصغار والشومبرات، المتوسطة للصالون العادي، والكبيرة للصالونات الكبار والبيروات. ابعثلنا صورة البلاصة ونعاونوك تختار.</p></details>
+      <details><summary>نقدر نبدّل واش كاين في الداخل من بعد؟</summary><p>إيه، الصندوق من الفوق: تقدر تبدّل التعمير وقتما تحب، على حساب المناسبة ولا الذوق.</p></details>
+      <details><summary>واش نقدر نشوف صور طابلات خدمتوهم؟</summary><p>إيه، الصور اللي في هاد الصفحة من طلبيات زبائننا. وفي الواتساب نبعثولك صور وفيديوهات كثر.</p></details>
       <details><summary>التوصيل؟</summary><p>نوصلو للولايات. السعر والأيام يتأكّدو معاك في الواتساب على حساب الولاية والبلدية.</p></details>
     </div>
   </div>
@@ -640,9 +740,9 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
 <!-- FINAL -->
 <section class="final">
   <div class="wrap">
-    <h2>البلاصة تاعك تستاهل <span class="gold">قطعة كيما هادي</span></h2>
+    <h2>ماشي غير طابلة… <span class="gold">هادي توقيعك في الدار</span></h2>
     <p class="lead" style="margin:0 auto 22px">عربون والباقي كي توصلك. نختارو مع بعض القياس اللي يليق.</p>
-    <a class="btn btn-gold btn-shine" href="#order">اطلب الآن</a>
+    <a class="btn btn-gold btn-shine" href="#order">اطلب دروك</a>
   </div>
 </section>
 </main>
@@ -651,7 +751,7 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
 
 <div class="sticky" id="sticky">
   <div class="p">ابتداءً من<b id="fromPrice"></b></div>
-  <a class="btn btn-wa" href="#order"><svg class="i"><use href="#wa"/></svg>اطلب الآن</a>
+  <a class="btn btn-wa" href="#order"><svg class="i"><use href="#wa"/></svg>اطلب دروك</a>
 </div>
 
 <script>
@@ -659,11 +759,15 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
 const WA_NUMBER = "213542121829";   // WhatsApp, international format, no +
 const DEPOSIT_DA = null;            // deposit, e.g. 5000 (null = "يتأكّد في الواتساب")
 const BIG_HEIGHT_CM = null;         // height of the big size, e.g. 45
-const META_PIXEL_ID = "";           // Meta Pixel ID ("" = off)
+const META_PIXEL_ID = "1376750254272877";      // Meta Pixel (base code in <head>)
+const TIKTOK_PIXEL_ID = "CV3LFNRC77UFV56GDU30"; // TikTok Pixel (base code in <head>)
 /* Real orders only (first name + wilaya + size), e.g.
    { name: "أمينة", wilaya: "باتنة", size: "متوسطة" }
    While empty, the pop-up shows your real customer photos instead. */
 const REAL_ORDERS = [];
+/* Google Sheet (Apps Script web app /exec URL). Full orders AND unfinished ones (phone typed, not sent) land there. */
+const SHEET_URL = "";
+const SHEET_TOKEN = "tom-anisdeco-2026";
 /* ============================================================ */
 
 const SIZES = {
@@ -687,6 +791,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const dims = S => `<bdi dir="ltr">${S.L}×${S.W}</bdi> سم` + (S.H ? ` · العلو ${S.H} سم` : "");
 const waLink = t => `https://wa.me/${WA_NUMBER}` + (t ? `?text=${encodeURIComponent(t)}` : "");
 $("#waFoot").href = waLink("السلام عليكم، حاب نسقسي على TABLE OF MILLIONAIRES");
+$("#waFoot").addEventListener("click", () => track("Contact", "ClickButton"));
 $("#fromPrice").textContent = fmt(SIZES.s.price);
 if (DEPOSIT_DA) {
   $("#agreeDep").textContent = `عربون ${fmt(DEPOSIT_DA)}`;
@@ -706,6 +811,29 @@ addEventListener("load", () => {
   v.addEventListener("playing", () => { v.style.cssText = ""; }, { once: true });
 });
 
+/* ---------- TRACKING: Meta + TikTok get the same event with the same event_id ---------- */
+const CONTENT_ID = { s: "TOM-60x30", m: "TOM-80x40", l: "TOM-100x50" };
+const eid = n => `${n}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+const fired = new Set();
+function track(meta, tiktok, k = size, opts = {}) {
+  const S = SIZES[k], id = eid(meta || tiktok);
+  const fbData = { content_ids: [CONTENT_ID[k]], content_type: "product", content_name: "TABLE OF MILLIONAIRES " + S.name, content_category: "Home decor", value: S.price, currency: "DZD", num_items: 1, ...(opts.fb || {}) };
+  const ttData = { contents: [{ content_id: CONTENT_ID[k], content_type: "product", content_name: "TABLE OF MILLIONAIRES " + S.name, quantity: 1, price: S.price }], content_type: "product", value: S.price, currency: "DZD" };
+  try { if (window.fbq && meta) fbq(opts.custom ? "trackCustom" : "track", meta, fbData, { eventID: id }); } catch (e) {}
+  try { if (window.ttq && tiktok) ttq.track(tiktok, ttData, { event_id: id }); } catch (e) {}
+  (window.__trackLog = window.__trackLog || []).push([meta, tiktok, k]);
+}
+const once = (key, fn) => { if (!fired.has(key)) { fired.add(key); fn(); } };
+/* advanced matching (phone + name + wilaya), sent BEFORE the Lead so both platforms can match the person.
+   Meta and TikTok hash these values in the browser before sending. */
+function identify(ph, name, city) {
+  const e164 = "+213" + ph.slice(1), parts = name.trim().split(/\s+/);
+  const user = { ph: e164.slice(1), fn: (parts[0] || "").toLowerCase(), ln: parts.slice(1).join(" ").toLowerCase(), ct: city.toLowerCase(), country: "dz", external_id: ph };
+  try { localStorage.setItem("tom_user", JSON.stringify(user)); } catch (e) {}
+  try { if (window.fbq) fbq("init", META_PIXEL_ID, user); } catch (e) {}
+  try { if (window.ttq) ttq.identify({ phone_number: e164, external_id: ph }); } catch (e) {}
+}
+
 /* ---------- size cards (rendered in 2 places, kept in sync) ---------- */
 $$(".sizes-list").forEach(list => {
   const g = list.dataset.group;
@@ -724,7 +852,7 @@ function setSize(k) {
   $("#sRest").textContent = DEPOSIT_DA ? fmt(S.price - DEPOSIT_DA) : "السعر − العربون";
   save();
 }
-document.addEventListener("change", e => { if (e.target.name && e.target.name.startsWith("size_")) setSize(e.target.value); });
+document.addEventListener("change", e => { if (e.target.name && e.target.name.startsWith("size_")) { setSize(e.target.value); once("atc_" + e.target.value, () => track("AddToCart", "AddToCart")); } });
 
 /* ---------- LED colour playground ---------- */
 let autoT = null;
@@ -773,7 +901,7 @@ function check(i) {
   if (!ok) { const f = steps[i].querySelector(".q.bad input,.q.bad select"); if (f) f.focus(); if (navigator.vibrate) navigator.vibrate(60); }
   return ok;
 }
-$$("[data-next]").forEach(b => b.addEventListener("click", () => { if (check(cur)) show(cur + 1); }));
+$$("[data-next]").forEach(b => b.addEventListener("click", () => { if (check(cur)) { show(cur + 1); if (cur === 1) once("step2", () => track("CheckoutStep2", null, size, { custom: true })); if (cur === 2) once("step3", () => track("AddPaymentInfo", "AddPaymentInfo")); } }));
 $$("[data-prev]").forEach(b => b.addEventListener("click", () => show(cur - 1)));
 form.addEventListener("change", e => {
   if (e.target.name === "for") $("#qOcc").hidden = val("for") !== "كادو";
@@ -783,7 +911,7 @@ form.addEventListener("change", e => {
   if (e.target.id === "wilaya") mark($("#qWil"), !val("wilaya"));
   save();
 });
-form.addEventListener("focusin", () => { if (!started) { started = true; if (window.fbq) fbq("track", "InitiateCheckout"); } }, { once: false });
+form.addEventListener("focusin", () => { if (!started) { started = true; track("InitiateCheckout", "InitiateCheckout"); } });
 $("#phone").addEventListener("input", e => { const d = fmtPhone(e.target); const op = OPS[d[1]]; $("#op").textContent = op || ""; $("#op").classList.toggle("show", !!op && d.length > 1); if (d.length === 10) mark($("#qPhone"), !phoneOk(d)); else $("#qPhone").classList.remove("bad", "good"); save(); });
 $("#wa2").addEventListener("input", e => fmtPhone(e.target));
 $("#name").addEventListener("blur", () => { if (val("name")) mark($("#qName"), !nameOk(val("name"))); });
@@ -793,6 +921,39 @@ $("#commune").addEventListener("input", () => $("#qCom").classList.remove("bad")
 /* keep what the client typed */
 function save() { try { const d = { size }; ["name", "phone", "wilaya", "commune", "occ"].forEach(k => d[k] = $("#" + k).value); ["place", "for", "fill", "when", "color", "ship", "call"].forEach(k => d[k] = val(k)); localStorage.setItem("tom2", JSON.stringify(d)); } catch (e) {} }
 function load() { try { const d = JSON.parse(localStorage.getItem("tom2") || "{}"); ["name", "phone", "wilaya", "commune", "occ"].forEach(k => { if (d[k]) $("#" + k).value = d[k]; }); ["place", "for", "fill", "when", "color", "ship", "call"].forEach(k => { const e = form.querySelector(`[name="${k}"][value="${d[k]}"]`); if (e) e.checked = true; }); $("#qOcc").hidden = val("for") !== "كادو"; if (d.size && SIZES[d.size]) size = d.size; } catch (e) {} }
+
+/* ---------- Google Sheet: one row per visitor, updated as they go ---------- */
+let lid = (() => { try { let x = localStorage.getItem("tom_lid"); if (!x) { x = "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); localStorage.setItem("tom_lid", x); } return x; } catch (e) { return "L" + Date.now().toString(36); } })();
+let sentFull = false, lastPartial = "";
+function sheetPayload(status, code) {
+  const S = SIZES[size], ph = digits(val("phone"));
+  return { token: SHEET_TOKEN, id: lid, code: code || "", status, grade: score(), name: val("name"), phone: phoneOk(ph) ? ph : "",
+    wa: $("#sameWa").checked ? "" : digits(val("wa2")), wilaya: val("wilaya"), commune: val("commune"),
+    size: `${S.name} ${S.L}×${S.W}`, price: S.price, color: val("color"), place: val("place"), for: val("for"),
+    occ: val("for") === "كادو" ? $("#occ").value : "", fill: val("fill"), when: val("when"), ship: val("ship"), call: val("call"),
+    step: sentFull ? "بعث الطلب" : ["القياس", "الطلبية", "معلوماتك"][cur], source: source() };
+}
+function toSheet(status, code, beacon) {
+  if (!SHEET_URL) return;
+  const body = JSON.stringify(sheetPayload(status, code));
+  try {
+    if (beacon && navigator.sendBeacon) navigator.sendBeacon(SHEET_URL, new Blob([body], { type: "text/plain;charset=utf-8" }));
+    else fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
+  } catch (e) {}
+}
+/* unfinished order: as soon as a valid phone is there, save it (debounced), and again when the visitor leaves */
+let pT;
+function partial(beacon) {
+  if (sentFull || !phoneOk(digits(val("phone")))) return;
+  const sig = JSON.stringify(sheetPayload("ناقص ⏳"));
+  if (sig === lastPartial && !beacon) return;
+  lastPartial = sig; toSheet("ناقص ⏳", "", beacon);
+}
+const partialSoon = () => { clearTimeout(pT); pT = setTimeout(() => partial(false), 1500); };
+form.addEventListener("change", partialSoon);
+form.addEventListener("input", partialSoon);
+addEventListener("pagehide", () => partial(true));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") partial(true); });
 
 /* lead score: A = answer first */
 function score() { let s = 0; if (val("when") === "في أقرب وقت") s += 3; else if (val("when") === "هاد الشهر") s += 2; if (val("fill") !== "مازال ما قررتش") s += 1; if (val("for") === "كادو") s += 1; if (size !== "s") s += 1; return s >= 5 ? "A" : s >= 3 ? "B" : "C"; }
@@ -823,16 +984,21 @@ form.addEventListener("submit", e => {
     `🔎 المصدر: ${source()}`,
   ].join("\n");
   const url = waLink(lastMsg);
+  sentFull = true; toSheet("كامل ✅", code, false); try { localStorage.removeItem("tom_lid"); } catch (e) {}
   const b = $("#sendBtn"); b.disabled = true; b.innerHTML = '<span class="spin"></span>نحضّرو الطلب…';
-  if (window.fbq) fbq("track", "Lead", { value: S.price, currency: "DZD", content_name: "TABLE OF MILLIONAIRES " + S.name });
+  const grade = code.split("-")[1];
+  identify(ph, val("name"), val("wilaya"));
+  track("Lead", "SubmitForm", size, { fb: { lead_grade: grade, wilaya: val("wilaya") } });
+  track("Contact", "Contact");
+  track("Lead_" + grade, null, size, { custom: true });
   setTimeout(() => {
     steps.forEach(s => s.classList.remove("on")); $(".prog").style.display = "none";
     $("#code").textContent = code; $("#waAgain").href = url; $("#done").classList.add("on");
     location.href = url; sending = false;
-  }, 500);
+  }, 900);
 });
 $("#copyBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(lastMsg); $("#copyBtn").textContent = "تنسخ ✓"; } catch (e) {} });
-$("#editBtn").addEventListener("click", () => { $("#done").classList.remove("on"); $(".prog").style.display = ""; const b = $("#sendBtn"); b.disabled = false; b.innerHTML = '<svg class="i"><use href="#wa"/></svg>ابعث الطلب في الواتساب'; show(0); });
+$("#editBtn").addEventListener("click", () => { sentFull = false; try { localStorage.removeItem("tom_lid"); } catch (e) {} lid = "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); $("#done").classList.remove("on"); $(".prog").style.display = ""; const b = $("#sendBtn"); b.disabled = false; b.innerHTML = '<svg class="i"><use href="#wa"/></svg>ابعث الطلب في الواتساب'; show(0); });
 
 /* ---------- social-proof pop-up (slides in from the left) ---------- */
 const toast = $("#toast"); let ti = 0, tTimer, tOff = false, formSeen = false;
@@ -859,10 +1025,12 @@ addEventListener("scroll", onScroll, { passive: true });
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .15 });
 $$(".rv,.dim").forEach(el => io.observe(el));
 
-/* ---------- optional Meta Pixel ---------- */
-if (META_PIXEL_ID) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq("init", META_PIXEL_ID); fbq("track", "PageView"); }
 
 load(); setSize(size);
+/* ViewContent when the sizes/prices are seen + engagement signals */
+const vio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { const k = x.target.id; once("vc_" + k, () => k === "sizes" ? track("ViewContent", "ViewContent") : track("View_" + k, null, size, { custom: true })); } }), { threshold: .35 });
+["sizes", "gallery", "order"].forEach(id => vio.observe(document.getElementById(id)));
+setTimeout(() => once("engaged", () => track("Engaged30s", null, size, { custom: true })), 30000);
 </script>
 </body>
 </html>
