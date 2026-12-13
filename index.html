@@ -365,6 +365,26 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.dim .arrow{stroke-dashoffset:0}.dim .lbl{opacity:1}}
+
+/* one-screen checkout */
+#order .co-grid{grid-template-columns:1fr}
+@media(min-width:980px){#order .co-grid{grid-template-columns:.85fr 1.15fr}}
+@media(max-width:979px){#order .dim{display:none}}
+.ql .n{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:8px;border-radius:50%;background:var(--gradient-gold);color:var(--color-on-primary);font:800 13px/1 var(--font-main);font-style:normal}
+span.ql{display:block;font-weight:700;margin-bottom:8px}
+.opts.sm{gap:8px}.opts.sm .opt span{min-height:44px;padding:8px 14px;font-size:14.5px}
+#order .q{margin-bottom:var(--space-3)}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;margin:var(--space-2) 0 12px;border-radius:var(--radius-md);background:var(--ink-900);color:#fff}
+.total span{font-weight:700}.total small{display:block;color:var(--color-text-muted);font-size:12.5px;margin-top:2px}
+.total b{font-size:23px;color:var(--gold-300);white-space:nowrap}
+.btn.send{width:100%;min-height:56px;font-size:17px}
+.fine{display:flex;gap:8px;margin-top:10px;color:var(--color-light-muted);font-size:13px;line-height:1.6}
+#order .sizes-list{gap:10px}
+#order .size{padding:11px 14px;gap:12px}
+#order .size .dm{font-size:12.5px;white-space:nowrap}
+#order .size .pr{font-size:20px;white-space:nowrap}
+#order .size .pr small{display:inline;font-size:12px}
+.fine svg{width:17px;height:17px;flex:none;color:var(--color-success);margin-top:2px}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -466,23 +486,6 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
   </div>
 </section>
 
-<!-- STORY -->
-<section class="story">
-  <div class="wrap story-grid">
-    <div class="story-img rv"><img src="assets/top-5.webp" alt="الطابلة في وسط صالون" loading="lazy" width="720" height="900"><div class="cap">قطعة وحدة في الوسط… والصالون كامل يتبدّل.</div></div>
-    <div class="rv">
-      <span class="eyebrow">علاش الناس تختارها؟</span>
-      <blockquote>خلّصت بزاف على الدار… بصح كي يدخلو الضياف، واش أوّل حاجة يشوفوها؟</blockquote>
-      <p>الصالون نقي ومرتّب، الكانابي شباب، الستاير مختارين… بصح <strong>ما كاين حتى حاجة تحبس العين</strong>. والفرق بين بلاصة "مليحة" وبلاصة "يتحكى عليها" ساعات يكون قطعة وحدة.</p>
-      <p><strong>TABLE OF MILLIONAIRES</strong> هي هاديك القطعة: تشعل الضو، المراية تعاودو بلا نهاية، والداخل يحكي على الذوق تاعك. في الليل ولا في النهار، تبان.</p>
-      <div class="vs">
-        <div class="no"><b>طابلة عادية</b>تتحط، تتنسى، وما حد يسقسي عليها.</div>
-        <div class="yes"><b>TABLE OF MILLIONAIRES</b>كل واحد يدخل يحبس عندها ويسقسي: منين جبتوها؟</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- TOP 6 -->
 <section id="gallery">
   <div class="wrap center">
@@ -500,21 +503,6 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
   </div>
 </section>
 <dialog class="lightbox" id="lb"><button class="close" aria-label="سكّر">×</button><img id="lbImg" src="" alt="صورة طلبية زبون"></dialog>
-
-<!-- WHO -->
-<section>
-  <div class="wrap center">
-    <span class="eyebrow">لمن هاد الطابلة؟</span>
-    <h2>لكل بلاصة تستاهل <span class="gold">تتشاف</span></h2>
-    <p class="lead">ماشي لازم تبدّل الديكور كامل. قطعة وحدة في الوسط، وكل عين تطيح عليها.</p>
-    <div class="who">
-      <article class="card rv"><div class="ic"><svg><use href="#home"/></svg></div><h3>للدار والضياف</h3><p>الضياف يدخلو ويشوفو. خلّي أوّل حاجة تطيح عليها عينيهم تكون حديث القعدة.</p></article>
-      <article class="card rv" style="--d:.08s"><div class="ic"><svg><use href="#gift"/></svg></div><h3>كادو ما يتنساش</h3><p>ماشي كادو يتحط في الكارطونة. كادو يتحط في وسط الدار ويتشاف كل نهار.</p></article>
-      <article class="card rv" style="--d:.16s"><div class="ic"><svg><use href="#brief"/></svg></div><h3>للبيرو والمحل</h3><p>الزبون يحكم على المستوى من أوّل نظرة. قطعة تعطي هيبة للبلاصة تاعك.</p></article>
-      <article class="card rv" style="--d:.24s"><div class="ic"><svg><use href="#pad"/></svg></div><h3>لشومبرة الألعاب</h3><p>ضو يبدّل الألوان مع الجو تاعك. الشومبرة تولّي ستوديو.</p></article>
-    </div>
-  </div>
-</section>
 
 <!-- LED -->
 <section class="led" id="led">
@@ -542,27 +530,11 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
   </div>
 </section>
 
-<!-- SPECS -->
-<section style="padding-top:0">
+<!-- ORDER: size + checkout on one short screen -->
+<section class="light" id="order">
   <div class="wrap">
-    <div class="center"><span class="eyebrow">التفاصيل كاملة</span><h2>واش كاين في الطابلة؟</h2></div>
-    <dl class="specs rv">
-      <div><dt>الزجاج</dt><dd>زجاج trempé قاوي وشفاف</dd></div>
-      <div><dt>القاعدة</dt><dd>مراية Infinity تعطي عمق بلا نهاية</dd></div>
-      <div><dt>الضو</dt><dd>LED RGB يبدّل الألوان</dd></div>
-      <div><dt>الصندوق</dt><dd>صندوق عرض من الفوق، تعمّرو بواش تحب</dd></div>
-      <div><dt>التركيب</dt><dd>تجي واجدة، بلا تركيب</dd></div>
-      <div><dt>القياسات</dt><dd><bdi dir="ltr">60×30 · 80×40 · 100×50</bdi> سم</dd></div>
-      <div><dt>الخلاص</dt><dd>عربون، والباقي كي توصلك وتشوفها</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- SIZES -->
-<section class="light" id="sizes">
-  <div class="wrap">
-    <div class="center"><span class="eyebrow">القياسات والأسعار</span><h2>ثلاث قياسات… اختار اللي يليق للبلاصة</h2><p class="lead">كليكي على القياس، والأبعاد يتبدّلو على الصورة.</p></div>
-    <div class="size-grid">
+    <div class="center"><span class="eyebrow">الطلب</span><h2>اختار القياس واطلب <span class="gold">في دقيقة</span></h2><p class="lead">4 معلومات برك، والطلب يوصلنا مباشرة في الواتساب.</p></div>
+    <div class="co-grid">
       <div class="dim" id="dim">
         <img src="assets/table-dim.webp" alt="الطابلة بالأبعاد: الطول والعرض والعلو" width="900" height="900" loading="lazy">
         <svg viewBox="0 0 1000 1000" aria-hidden="true">
@@ -575,123 +547,34 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
           <g class="lbl" transform="translate(860 506)"><rect x="-115" y="-30" width="230" height="60" rx="30"/><text id="lH">العلو</text></g>
         </svg>
       </div>
-      <div>
-        <div class="sizes-list" role="radiogroup" aria-label="القياس" data-group="a"></div>
-        <p class="note">الطول × العرض · العلو. ما عرفتش واش يليق؟ قولنا وين حاب تحطها ونعاونوك تختار.</p>
-        <a class="btn btn-gold" style="width:100%;margin-top:14px" href="#order">نكمّل الطلب بهاد القياس</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW + DEPOSIT -->
-<section>
-  <div class="wrap">
-    <div class="center"><span class="eyebrow">كيفاش تطلب؟</span><h2>أربع خطوات وتوصلك <span class="gold">لباب الدار</span></h2></div>
-    <div class="steps">
-      <div class="step rv"><b>اختار القياس</b><p>صغيرة، متوسطة ولا كبيرة.</p></div>
-      <div class="step rv" style="--d:.08s"><b>ابعث الطلب</b><p>الطلب يوصلنا في الواتساب ونأكّدو معاك كلش.</p></div>
-      <div class="step rv" style="--d:.16s"><b>العربون</b><p>باش نبداو نخدمو الطابلة تاعك أنتَ.</p></div>
-      <div class="step rv" style="--d:.24s"><b>الباقي كي توصلك</b><p>تشوفها بعينيك وبعدها تخلّص الباقي.</p></div>
-    </div>
-    <div class="deposit rv">
-      <div><span class="eyebrow">علاش العربون؟</span><h3 style="margin-top:12px">خاطر الطابلة تاعك تتخدم <span class="gold">غير ليك أنتَ</span></h3><p class="lead" style="margin-top:8px">ماشي ستوك واجد نبيعوه لأي واحد. العربون يأكّد الطلبية ويخلّينا نبداو الخدمة تاعك.</p></div>
-      <div class="dep-list">
-        <div><svg><use href="#cut"/></svg><span>الزجاج يتقصّ على القياس اللي تختارو</span></div>
-        <div><svg><use href="#bulb"/></svg><span>الضو والمراية يتركّبو على الطابلة تاعك</span></div>
-        <div><svg><use href="#palette"/></svg><span>التفاصيل والداخل على حساب ذوقك</span></div>
-        <div><svg><use href="#check"/></svg><b style="color:var(--color-ok)">والباقي ما تخلّصو حتى توصلك وتشوفها.</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CHECKOUT -->
-<section class="light" id="order">
-  <div class="wrap">
-    <div class="center"><span class="eyebrow">الطلب</span><h2>اطلب الطابلة تاعك في دقيقة</h2><p class="lead">3 خطوات صغار، والطلب يوصلنا مباشرة في الواتساب.</p></div>
-    <div class="co-grid">
       <form class="form" id="f" novalidate autocomplete="on">
-        <div class="prog" aria-hidden="true">
-          <div class="s on" data-p="0"><span class="n">1</span><span>القياس</span></div><span class="ln"></span>
-          <div class="s" data-p="1"><span class="n">2</span><span>الطلبية</span></div><span class="ln"></span>
-          <div class="s" data-p="2"><span class="n">3</span><span>معلوماتك</span></div>
-        </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-
         <fieldset class="fs on">
-          <legend class="sr">القياس</legend>
-          <h3>اختار القياس</h3><p class="sub">السعر يبان في الملخص مباشرة.</p>
-          <div class="q"><div class="sizes-list" role="radiogroup" aria-label="القياس" data-group="b"></div></div>
-          <div class="q"><span class="ql">وين حاب تحطها؟</span>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="place" value="الصالون" checked><span>الصالون</span></label>
-              <label class="opt"><input type="radio" name="place" value="الشومبرة"><span>الشومبرة</span></label>
-              <label class="opt"><input type="radio" name="place" value="البيرو"><span>البيرو</span></label>
-              <label class="opt"><input type="radio" name="place" value="المحل / العيادة"><span>المحل / العيادة</span></label>
-            </div></div>
-          <div class="navb"><button type="button" class="btn btn-gold" data-next>التالي</button></div>
-        </fieldset>
-
-        <fieldset class="fs">
-          <legend class="sr">الطلبية</legend>
-          <h3>الطلبية</h3><p class="sub">باش نحضّرولك الطابلة كيما تحب.</p>
-          <div class="q"><span class="ql">الطابلة…</span>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="for" value="ليا أنا" checked><span><svg><use href="#home"/></svg>ليا أنا</span></label>
-              <label class="opt"><input type="radio" name="for" value="كادو"><span><svg><use href="#gift"/></svg>كادو</span></label>
-            </div></div>
-          <div class="q" id="qOcc" hidden><label for="occ">المناسبة</label>
-            <select id="occ" name="occ"><option>عيد ميلاد</option><option>دار جديدة</option><option>نجاح / الباك</option><option>افتتاح محل / بيرو</option><option>للوالدين</option><option>مناسبة أخرى</option></select></div>
-          <div class="q"><span class="ql">لون الضو اللي يعجبك</span>
-            <div class="opts">
+          <legend class="sr">الطلب</legend>
+          <div class="q"><span class="ql"><i class="n">1</i>القياس</span><div class="sizes-list" role="radiogroup" aria-label="القياس" data-group="b"></div></div>
+          <div class="q"><span class="ql"><i class="n">2</i>لون الضو</span>
+            <div class="opts sm">
               <label class="opt"><input type="radio" name="color" value="يبدّل الألوان (RGB)" checked><span>يبدّل الألوان</span></label>
               <label class="opt"><input type="radio" name="color" value="ذهبي"><span>ذهبي</span></label>
               <label class="opt"><input type="radio" name="color" value="زرق"><span>زرق</span></label>
               <label class="opt"><input type="radio" name="color" value="حمر"><span>حمر</span></label>
             </div></div>
-          <div class="q"><span class="ql">واش تحب تحط الداخل؟</span>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="fill" value="دراهم ديكور" checked><span>دراهم ديكور</span></label>
-              <label class="opt"><input type="radio" name="fill" value="ورد وشموع"><span>ورد وشموع</span></label>
-              <label class="opt"><input type="radio" name="fill" value="حوايجي (ساعات، بارفانات…)"><span>حوايجي أنا</span></label>
-              <label class="opt"><input type="radio" name="fill" value="مازال ما قررتش"><span>مازال ما قررتش</span></label>
-            </div></div>
-          <div class="q" id="qWhen"><span class="ql">وقتاش تحتاجها؟</span>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="when" value="في أقرب وقت"><span>في أقرب وقت</span></label>
-              <label class="opt"><input type="radio" name="when" value="هاد الشهر"><span>هاد الشهر</span></label>
-              <label class="opt"><input type="radio" name="when" value="مازال نشوف"><span>مازال نشوف</span></label>
-            </div><p class="err">اختار وقتاش تحتاجها.</p></div>
-          <div class="navb"><button type="button" class="btn back" data-prev>رجوع</button><button type="button" class="btn btn-gold" data-next>التالي</button></div>
-        </fieldset>
-
-        <fieldset class="fs">
-          <legend class="sr">معلوماتك</legend>
-          <h3>معلوماتك</h3><p class="sub">باش نتصلو بيك ونأكّدو الطلبية. ما نعطيوهاش لحتى واحد.</p>
+          <span class="ql"><i class="n">3</i>معلوماتك</span>
           <div class="row2">
-            <div class="q" id="qName"><label for="name">الاسم واللقب</label><input id="name" name="name" type="text" autocomplete="name" required><p class="err">اكتب الاسم واللقب (حروف برك).</p></div>
-            <div class="q" id="qPhone"><label for="phone">رقم الهاتف</label><div class="field"><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="06 61 23 45 67" maxlength="14" required><span class="badge-op" id="op"></span></div><p class="help">رقم جزائري يبدا بـ 05 ولا 06 ولا 07.</p><p class="err">الرقم ماشي صحيح (10 أرقام، يبدا بـ 05 / 06 / 07).</p></div>
+            <div class="q" id="qName"><label for="name" class="sr">الاسم واللقب</label><input id="name" name="name" type="text" autocomplete="name" placeholder="الاسم واللقب" required><p class="err">اكتب الاسم واللقب (حروف برك).</p></div>
+            <div class="q" id="qPhone"><label for="phone" class="sr">رقم الهاتف</label><div class="field"><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="رقم الهاتف (واتساب)" maxlength="14" required><span class="badge-op" id="op"></span></div><p class="err">الرقم ماشي صحيح (10 أرقام، يبدا بـ 05 / 06 / 07).</p></div>
           </div>
-          <div class="q"><label class="agree" style="background:#fff;border-color:var(--cream-300)"><input type="checkbox" id="sameWa" checked><span>نفس الرقم فيه الواتساب</span></label></div>
-          <div class="q" id="qWa" hidden><label for="wa2">رقم الواتساب</label><input id="wa2" name="wa2" type="tel" inputmode="numeric" maxlength="14" placeholder="07 70 12 34 56"><p class="err">رقم الواتساب ماشي صحيح.</p></div>
           <div class="row2">
-            <div class="q" id="qWil"><label for="wilaya">الولاية</label><select id="wilaya" name="wilaya" required></select><p class="err">اختار الولاية.</p></div>
-            <div class="q" id="qCom"><label for="commune">البلدية</label><input id="commune" name="commune" type="text" required><p class="err">اكتب البلدية.</p></div>
+            <div class="q" id="qWil"><label for="wilaya" class="sr">الولاية</label><select id="wilaya" name="wilaya" required></select><p class="err">اختار الولاية.</p></div>
+            <div class="q" id="qCom"><label for="commune" class="sr">البلدية</label><input id="commune" name="commune" type="text" placeholder="البلدية" required><p class="err">اكتب البلدية.</p></div>
           </div>
-          <div class="q"><span class="ql">التوصيل</span>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="ship" value="للدار" checked><span><svg><use href="#home"/></svg>للدار</span></label>
+          <div class="q"><div class="opts sm">
+              <label class="opt"><input type="radio" name="ship" value="للدار" checked><span><svg><use href="#home"/></svg>توصيل للدار</span></label>
               <label class="opt"><input type="radio" name="ship" value="للبيرو تاع التوصيل"><span><svg><use href="#truck"/></svg>للبيرو تاع التوصيل</span></label>
             </div></div>
-          <div class="q"><span class="ql">وقتاش نعيطولك؟</span>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="call" value="الصباح"><span>الصباح</span></label>
-              <label class="opt"><input type="radio" name="call" value="العشية" checked><span>العشية</span></label>
-              <label class="opt"><input type="radio" name="call" value="الليل"><span>الليل</span></label>
-            </div></div>
-          <div class="q" id="qAgree"><label class="agree"><input type="checkbox" id="agree"><span>فهمت بلي الطابلة تتخدم <b>غير ليا</b>، ونوافق ندفع <b id="agreeDep">العربون</b> باش تبدا الخدمة، والباقي كي توصلني.</span></label><p class="err">لازم توافق على العربون باش نبداو الخدمة.</p></div>
-          <div class="navb"><button type="button" class="btn back" data-prev>رجوع</button><button type="submit" class="btn btn-wa" id="sendBtn"><svg class="i"><use href="#wa"/></svg>ابعث الطلب في الواتساب</button></div>
+          <div class="total"><div><span>السعر</span><small id="totSub"></small></div><b id="totPrice">—</b></div>
+          <button type="submit" class="btn btn-wa btn-shine send" id="sendBtn"><svg class="i"><use href="#wa"/></svg>ابعث الطلب في الواتساب</button>
+          <p class="fine"><svg><use href="#lock"/></svg><span id="depLine">تخلّص عربون برك باش نبداو الخدمة، والباقي كي توصلك وتشوفها. سعر التوصيل يتأكّد معاك في الواتساب.</span></p>
         </fieldset>
 
         <div class="done" id="done" role="status" aria-live="polite">
@@ -706,16 +589,6 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
           </div>
         </div>
       </form>
-
-      <aside class="summary" aria-label="ملخص الطلبية">
-        <div class="top"><img src="assets/thumb-1.webp" alt="" width="62" height="62"><div><h3>ملخص الطلبية</h3><span style="color:var(--color-text-muted);font-size:13.5px" class="ltr">TABLE OF MILLIONAIRES</span></div></div>
-        <div class="row"><span>القياس</span><b id="sSize">—</b></div>
-        <div class="row"><span>السعر</span><b id="sPrice">—</b></div>
-        <div class="row"><span>العربون</span><b id="sDep">—</b></div>
-        <div class="row"><span>الباقي كي توصلك</span><b id="sRest" class="tot">—</b></div>
-        <p class="mini"><svg><use href="#truck"/></svg>سعر التوصيل يتأكّد معاك في الواتساب على حساب الولاية.</p>
-        <p class="mini"><svg><use href="#lock"/></svg>المعلومات تاعك تروح غير لينا في الواتساب.</p>
-      </aside>
     </div>
   </div>
 </section>
@@ -727,24 +600,12 @@ footer{border-top:1px solid var(--color-border);padding:26px 0 120px;color:var(-
     <div class="faq">
       <details><summary>شحال العربون؟ وعلاش؟</summary><p id="faqDep">العربون باش نبداو الخدمة تاعك، خاطر كل طابلة تتخدم على حساب الطلبية (القياس، الضو والداخل). والباقي تخلّصو كي توصلك وتشوفها.</p></details>
       <details><summary>تجي مركّبة ولا لازم نركّبها؟</summary><p>تجي واجدة، بلا تركيب. تحطها في البلاصة وتشعلها.</p></details>
-      <details><summary>واش نقدر نحط في الداخل؟</summary><p>اللي تحب: دراهم ديكور، ورد، شموع، بارفانات، ساعات، صاكوات، تصاور العايلة…</p></details>
-      <details><summary>الضو يبدّل الألوان؟</summary><p>إيه، ضو LED RGB يبدّل الألوان، وتختار الجو اللي يليق للبلاصة.</p></details>
       <details><summary>واش من قياس يليق لي؟</summary><p>الصغيرة للبلايص الصغار والشومبرات، المتوسطة للصالون العادي، والكبيرة للصالونات الكبار والبيروات. ابعثلنا صورة البلاصة ونعاونوك تختار.</p></details>
-      <details><summary>نقدر نبدّل واش كاين في الداخل من بعد؟</summary><p>إيه، الصندوق من الفوق: تقدر تبدّل التعمير وقتما تحب، على حساب المناسبة ولا الذوق.</p></details>
-      <details><summary>واش نقدر نشوف صور طابلات خدمتوهم؟</summary><p>إيه، الصور اللي في هاد الصفحة من طلبيات زبائننا. وفي الواتساب نبعثولك صور وفيديوهات كثر.</p></details>
       <details><summary>التوصيل؟</summary><p>نوصلو للولايات. السعر والأيام يتأكّدو معاك في الواتساب على حساب الولاية والبلدية.</p></details>
     </div>
   </div>
 </section>
 
-<!-- FINAL -->
-<section class="final">
-  <div class="wrap">
-    <h2>ماشي غير طابلة… <span class="gold">هادي توقيعك في الدار</span></h2>
-    <p class="lead" style="margin:0 auto 22px">عربون والباقي كي توصلك. نختارو مع بعض القياس اللي يليق.</p>
-    <a class="btn btn-gold btn-shine" href="#order">اطلب دروك</a>
-  </div>
-</section>
 </main>
 
 <footer><div class="wrap"><b class="gold ltr">ANIS DECO</b> · TABLE OF MILLIONAIRES · <a class="ltr" style="white-space:nowrap" href="#" id="waFoot">+213 542 12 18 29</a></div></footer>
@@ -798,7 +659,7 @@ $("#waFoot").href = waLink("السلام عليكم، حاب نسقسي على T
 $("#waFoot").addEventListener("click", () => track("Contact", "ClickButton"));
 $("#fromPrice").textContent = fmt(SIZES.s.price);
 if (DEPOSIT_DA) {
-  $("#agreeDep").textContent = `عربون ${fmt(DEPOSIT_DA)}`;
+  $("#depLine").textContent = `تخلّص عربون ${fmt(DEPOSIT_DA)} برك باش نبداو الخدمة، والباقي كي توصلك وتشوفها. سعر التوصيل يتأكّد معاك في الواتساب.`;
   $("#faqDep").textContent = `العربون ${fmt(DEPOSIT_DA)} باش نبداو الخدمة تاعك، خاطر كل طابلة تتخدم على حساب الطلبية. والباقي تخلّصو كي توصلك وتشوفها.`;
 }
 
@@ -851,9 +712,8 @@ function setSize(k) {
   size = k; const S = SIZES[k];
   $$(".size").forEach(c => { const on = c.dataset.size === k; c.classList.toggle("on", on); c.querySelector("input").checked = on; });
   $("#lL").textContent = `الطول ${S.L} سم`; $("#lW").textContent = `العرض ${S.W} سم`; $("#lH").textContent = S.H ? `العلو ${S.H} سم` : "العلو";
-  $("#sSize").innerHTML = `${S.name} (<bdi dir="ltr">${S.L}×${S.W}</bdi>)`; $("#sPrice").textContent = fmt(S.price);
-  $("#sDep").textContent = DEPOSIT_DA ? fmt(DEPOSIT_DA) : "يتأكّد في الواتساب";
-  $("#sRest").textContent = DEPOSIT_DA ? fmt(S.price - DEPOSIT_DA) : "السعر − العربون";
+  $("#totPrice").textContent = fmt(S.price);
+  $("#totSub").textContent = DEPOSIT_DA ? `عربون ${fmt(DEPOSIT_DA)} · الباقي ${fmt(S.price - DEPOSIT_DA)} كي توصلك` : "عربون، والباقي كي توصلك";
   save();
 }
 document.addEventListener("change", e => { if (e.target.name && e.target.name.startsWith("size_")) { setSize(e.target.value); once("atc_" + e.target.value, () => track("AddToCart", "AddToCart")); } });
@@ -874,7 +734,7 @@ $$(".bento button").forEach(b => b.addEventListener("click", () => { $("#lbImg")
 lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("close")) lb.close(); });
 
 /* ---------- checkout ---------- */
-const form = $("#f"), steps = $$(".fs"); let cur = 0; const t0 = Date.now(); let started = false;
+const form = $("#f"), steps = $$(".fs"); const t0 = Date.now(); let started = false;
 $("#wilaya").innerHTML = `<option value="">— اختار الولاية —</option>` + WILAYAS.map((w, i) => `<option>${w}</option>${i === 0 ? '<option disabled>──────────</option>' : ""}`).join("");
 const val = n => { const first = form.querySelector(`[name="${n}"]`); if (!first) return ""; if (first.type === "radio") { const c = form.querySelector(`[name="${n}"]:checked`); return c ? c.value : ""; } return first.value.trim(); };
 const digits = s => s.replace(/\D/g, "").replace(/^213/, "0");
@@ -883,48 +743,27 @@ const OPS = { "5": "Ooredoo", "6": "Mobilis", "7": "Djezzy" };
 const nameOk = s => /^[\p{L}\s'.-]{3,}$/u.test(s) && /\p{L}{2,}/u.test(s);
 function fmtPhone(el) { const d = digits(el.value).slice(0, 10); el.value = d.replace(/^(\d{2})(\d{0,2})(\d{0,2})(\d{0,2})(\d{0,2}).*/, (m, a, b, c, d2, e) => [a, b, c, d2, e].filter(Boolean).join(" ")); return d; }
 function mark(q, bad) { q.classList.toggle("bad", bad); q.classList.toggle("good", !bad); return !bad; }
-function show(i) {
-  cur = i; steps.forEach((s, k) => s.classList.toggle("on", k === i));
-  $$(".prog .s").forEach((p, k) => { p.classList.toggle("on", k === i); p.classList.toggle("ok", k < i); });
-  $("#order").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-}
-function check(i) {
-  let ok = true;
-  if (i === 1) ok = mark($("#qWhen"), !val("when"));
-  if (i === 2) {
-    const r = [
-      mark($("#qName"), !nameOk(val("name"))),
-      mark($("#qPhone"), !phoneOk(digits(val("phone")))),
-      $("#sameWa").checked ? true : mark($("#qWa"), !phoneOk(digits(val("wa2")))),
-      mark($("#qWil"), !val("wilaya")),
-      mark($("#qCom"), val("commune").length < 2),
-      mark($("#qAgree"), !$("#agree").checked),
-    ];
-    ok = r.every(Boolean);
-  }
-  if (!ok) { const f = steps[i].querySelector(".q.bad input,.q.bad select"); if (f) f.focus(); if (navigator.vibrate) navigator.vibrate(60); }
+function check() {
+  const r = [
+    mark($("#qName"), !nameOk(val("name"))),
+    mark($("#qPhone"), !phoneOk(digits(val("phone")))),
+    mark($("#qWil"), !val("wilaya")),
+    mark($("#qCom"), val("commune").length < 2),
+  ];
+  const ok = r.every(Boolean);
+  if (!ok) { const f = form.querySelector(".q.bad input,.q.bad select"); if (f) f.focus(); if (navigator.vibrate) navigator.vibrate(60); }
   return ok;
 }
-$$("[data-next]").forEach(b => b.addEventListener("click", () => { if (check(cur)) { show(cur + 1); if (cur === 1) once("step2", () => track("CheckoutStep2", null, size, { custom: true })); if (cur === 2) once("step3", () => track("AddPaymentInfo", "AddPaymentInfo")); } }));
-$$("[data-prev]").forEach(b => b.addEventListener("click", () => show(cur - 1)));
-form.addEventListener("change", e => {
-  if (e.target.name === "for") $("#qOcc").hidden = val("for") !== "كادو";
-  if (e.target.name === "when") $("#qWhen").classList.remove("bad");
-  if (e.target.id === "agree") $("#qAgree").classList.toggle("bad", !e.target.checked);
-  if (e.target.id === "sameWa") $("#qWa").hidden = e.target.checked;
-  if (e.target.id === "wilaya") mark($("#qWil"), !val("wilaya"));
-  save();
-});
+form.addEventListener("change", e => { if (e.target.id === "wilaya") mark($("#qWil"), !val("wilaya")); save(); });
 form.addEventListener("focusin", () => { if (!started) { started = true; track("InitiateCheckout", "InitiateCheckout"); } });
-$("#phone").addEventListener("input", e => { const d = fmtPhone(e.target); const op = OPS[d[1]]; $("#op").textContent = op || ""; $("#op").classList.toggle("show", !!op && d.length > 1); if (d.length === 10) mark($("#qPhone"), !phoneOk(d)); else $("#qPhone").classList.remove("bad", "good"); save(); });
-$("#wa2").addEventListener("input", e => fmtPhone(e.target));
+$("#phone").addEventListener("input", e => { const d = fmtPhone(e.target); const op = OPS[d[1]]; $("#op").textContent = op || ""; $("#op").classList.toggle("show", !!op && d.length > 1); if (d.length === 10) { mark($("#qPhone"), !phoneOk(d)); if (phoneOk(d)) once("api", () => track("AddPaymentInfo", "AddPaymentInfo")); } else $("#qPhone").classList.remove("bad", "good"); save(); });
 $("#name").addEventListener("blur", () => { if (val("name")) mark($("#qName"), !nameOk(val("name"))); });
 $("#name").addEventListener("input", () => $("#qName").classList.remove("bad"));
 $("#commune").addEventListener("input", () => $("#qCom").classList.remove("bad"));
 
 /* keep what the client typed */
-function save() { try { const d = { size }; ["name", "phone", "wilaya", "commune", "occ"].forEach(k => d[k] = $("#" + k).value); ["place", "for", "fill", "when", "color", "ship", "call"].forEach(k => d[k] = val(k)); localStorage.setItem("tom2", JSON.stringify(d)); } catch (e) {} }
-function load() { try { const d = JSON.parse(localStorage.getItem("tom2") || "{}"); ["name", "phone", "wilaya", "commune", "occ"].forEach(k => { if (d[k]) $("#" + k).value = d[k]; }); ["place", "for", "fill", "when", "color", "ship", "call"].forEach(k => { const e = form.querySelector(`[name="${k}"][value="${d[k]}"]`); if (e) e.checked = true; }); $("#qOcc").hidden = val("for") !== "كادو"; if (d.size && SIZES[d.size]) size = d.size; } catch (e) {} }
+function save() { try { const d = { size }; ["name", "phone", "wilaya", "commune"].forEach(k => d[k] = $("#" + k).value); ["color", "ship"].forEach(k => d[k] = val(k)); localStorage.setItem("tom2", JSON.stringify(d)); } catch (e) {} }
+function load() { try { const d = JSON.parse(localStorage.getItem("tom2") || "{}"); ["name", "phone", "wilaya", "commune"].forEach(k => { if (d[k]) $("#" + k).value = d[k]; }); ["color", "ship"].forEach(k => { const e = form.querySelector(`[name="${k}"][value="${d[k]}"]`); if (e) e.checked = true; }); if (d.size && SIZES[d.size]) size = d.size; } catch (e) {} }
 
 /* ---------- Google Sheet: one row per visitor, updated as they go ---------- */
 let lid = (() => { try { let x = localStorage.getItem("tom_lid"); if (!x) { x = "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); localStorage.setItem("tom_lid", x); } return x; } catch (e) { return "L" + Date.now().toString(36); } })();
@@ -932,17 +771,17 @@ let sentFull = false, lastPartial = "";
 function sheetPayload(status, code) {
   const S = SIZES[size], ph = digits(val("phone"));
   return { token: SHEET_TOKEN, id: lid, code: code || "", status, grade: score(), name: val("name"), phone: phoneOk(ph) ? ph : "",
-    wa: $("#sameWa").checked ? "" : digits(val("wa2")), wilaya: val("wilaya"), commune: val("commune"),
-    size: `${S.name} ${S.L}×${S.W}`, price: S.price, color: val("color"), place: val("place"), for: val("for"),
-    occ: val("for") === "كادو" ? $("#occ").value : "", fill: val("fill"), when: val("when"), ship: val("ship"), call: val("call"),
-    step: sentFull ? "بعث الطلب" : ["القياس", "الطلبية", "معلوماتك"][cur], source: source() };
+    wa: "", wilaya: val("wilaya"), commune: val("commune"),
+    size: `${S.name} ${S.L}×${S.W}`, price: S.price, color: val("color"), place: "", for: "",
+    occ: "", fill: "", when: "", ship: val("ship"), call: "",
+    step: sentFull ? "بعث الطلب" : "الفورم", source: source() };
 }
 function toSheet(status, code, beacon) {
   if (!SHEET_URL) return;
   const body = JSON.stringify(sheetPayload(status, code));
   try {
     if (beacon && navigator.sendBeacon) navigator.sendBeacon(SHEET_URL, new Blob([body], { type: "text/plain;charset=utf-8" }));
-    else fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
+    else fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {});
   } catch (e) {}
 }
 /* unfinished order: as soon as a valid phone is there, save it (debounced), and again when the visitor leaves */
@@ -960,31 +799,28 @@ addEventListener("pagehide", () => partial(true));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") partial(true); });
 
 /* lead score: A = answer first */
-function score() { let s = 0; if (val("when") === "في أقرب وقت") s += 3; else if (val("when") === "هاد الشهر") s += 2; if (val("fill") !== "مازال ما قررتش") s += 1; if (val("for") === "كادو") s += 1; if (size !== "s") s += 1; return s >= 5 ? "A" : s >= 3 ? "B" : "C"; }
+/* A = big, B = medium, C = small (the bigger the table, the more it is worth calling first) */
+function score() { return size === "l" ? "A" : size === "m" ? "B" : "C"; }
 function source() { const p = new URLSearchParams(location.search); if (p.get("utm_source")) return [p.get("utm_source"), p.get("utm_campaign"), p.get("utm_content")].filter(Boolean).join(" / "); if (p.get("fbclid")) return "Facebook / Instagram"; if (p.get("ttclid")) return "TikTok"; try { return document.referrer ? new URL(document.referrer).hostname : "مباشر"; } catch (e) { return "مباشر"; } }
 let lastMsg = "", sending = false;
 form.addEventListener("submit", e => {
   e.preventDefault();
-  if (sending || !check(2)) return;
+  if (sending || !check()) return;
   if (form.website.value || Date.now() - t0 < 4000) return;   // bot guard
   sending = true;
-  const S = SIZES[size], ph = digits(val("phone")), wa = $("#sameWa").checked ? ph : digits(val("wa2"));
+  const S = SIZES[size], ph = digits(val("phone"));
   const code = `TOM-${score()}-${Date.now().toString(36).slice(-5).toUpperCase()}`;
   lastMsg = [
     "السلام عليكم، حاب نطلب TABLE OF MILLIONAIRES ✨", "",
     `🧾 رقم الطلب: ${code}`,
     `📏 القياس: ${S.name} (${S.L}×${S.W} سم${S.H ? "، العلو " + S.H : ""})`,
     `💰 السعر: ${fmt(S.price)}`,
-    `💡 الضو: ${val("color")}`,
-    `📍 البلاصة: ${val("place")}`,
-    `🎁 الطابلة: ${val("for")}${val("for") === "كادو" ? " · " + $("#occ").value : ""}`,
-    `✨ الداخل: ${val("fill")}`,
-    `⏱️ وقتاش: ${val("when")}`, "",
+    `💡 الضو: ${val("color")}`, "",
     `👤 الاسم: ${val("name")}`,
-    `📞 الهاتف: ${ph}${wa !== ph ? " · واتساب: " + wa : ""}`,
+    `📞 الهاتف: ${ph}`,
     `🏙️ الولاية: ${val("wilaya")} · البلدية: ${val("commune")}`,
-    `🚚 التوصيل: ${val("ship")} · نعيطولو: ${val("call")}`, "",
-    `✅ موافق على العربون${DEPOSIT_DA ? " (" + fmt(DEPOSIT_DA) + ")" : ""} والباقي كي توصلني.`,
+    `🚚 التوصيل: ${val("ship")}`, "",
+    `💳 العربون${DEPOSIT_DA ? ": " + fmt(DEPOSIT_DA) : ""}، والباقي كي توصلني.`,
     `🔎 المصدر: ${source()}`,
   ].join("\n");
   const url = waLink(lastMsg);
@@ -996,13 +832,13 @@ form.addEventListener("submit", e => {
   track("Contact", "Contact");
   track("Lead_" + grade, null, size, { custom: true });
   setTimeout(() => {
-    steps.forEach(s => s.classList.remove("on")); $(".prog").style.display = "none";
+    steps.forEach(s => s.classList.remove("on"));
     $("#code").textContent = code; $("#waAgain").href = url; $("#done").classList.add("on");
     location.href = url; sending = false;
   }, 900);
 });
 $("#copyBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(lastMsg); $("#copyBtn").textContent = "تنسخ ✓"; } catch (e) {} });
-$("#editBtn").addEventListener("click", () => { sentFull = false; try { localStorage.removeItem("tom_lid"); } catch (e) {} lid = "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); $("#done").classList.remove("on"); $(".prog").style.display = ""; const b = $("#sendBtn"); b.disabled = false; b.innerHTML = '<svg class="i"><use href="#wa"/></svg>ابعث الطلب في الواتساب'; show(0); });
+$("#editBtn").addEventListener("click", () => { sentFull = false; try { localStorage.removeItem("tom_lid"); } catch (e) {} lid = "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); $("#done").classList.remove("on"); steps[0].classList.add("on"); const b = $("#sendBtn"); b.disabled = false; b.innerHTML = '<svg class="i"><use href="#wa"/></svg>ابعث الطلب في الواتساب'; $("#order").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
 
 /* ---------- social-proof pop-up (slides in from the left) ---------- */
 const toast = $("#toast"); let ti = 0, tTimer, tOff = false, formSeen = false;
@@ -1032,8 +868,8 @@ $$(".rv,.dim").forEach(el => io.observe(el));
 
 load(); setSize(size);
 /* ViewContent when the sizes/prices are seen + engagement signals */
-const vio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { const k = x.target.id; once("vc_" + k, () => k === "sizes" ? track("ViewContent", "ViewContent") : track("View_" + k, null, size, { custom: true })); } }), { threshold: .35 });
-["sizes", "gallery", "order"].forEach(id => vio.observe(document.getElementById(id)));
+const vio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { const k = x.target.id; once("vc_" + k, () => k === "order" ? track("ViewContent", "ViewContent") : track("View_" + k, null, size, { custom: true })); } }), { threshold: .35 });
+["gallery", "order"].forEach(id => vio.observe(document.getElementById(id)));
 setTimeout(() => once("engaged", () => track("Engaged30s", null, size, { custom: true })), 30000);
 </script>
 </body>
