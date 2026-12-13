@@ -674,9 +674,9 @@ let lid = (() => { try { let x = localStorage.getItem("tom_lid"); if (!x) { x = 
 let sentFull = false, lastPartial = "";
 function sheetPayload(status, code) {
   const S = SIZES[size], ph = digits(val("phone"));
-  return { token: SHEET_TOKEN, id: lid, code: code || "", status, grade: score(), name: val("name"), phone: phoneOk(ph) ? ph : "",
+  return { token: SHEET_TOKEN, id: lid, code: code || "", status, name: val("name"), phone: phoneOk(ph) ? ph : "",
     wa: "", wilaya: val("wilaya"), commune: val("commune"),
-    size: `${S.name} ${S.L}×${S.W}`, price: S.price, ship: val("ship"), deposit: $("#depOk").checked ? "موافق" : "",
+    size: `${{ s: "Petite", m: "Moyenne", l: "Grande" }[size]} ${S.L}×${S.W}`, price: S.price, ship: val("ship"), deposit: $("#depOk").checked ? "موافق" : "",
     step: sentFull ? "بعث الطلب" : "الفورم", source: source() };
 }
 function toSheet(status, code, beacon) {
